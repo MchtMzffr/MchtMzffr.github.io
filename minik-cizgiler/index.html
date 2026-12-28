@@ -3,12 +3,29 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff7e8">
+<meta name="description" content="4–6 yaş çocukları için Türkçe, adım adım hayvan çizim rehberi.">
+<meta name="application-name" content="Minik Çizgiler">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Minik Çizgiler">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
 <title>Minik Çizgiler</title>
 <style>
 :root{--paper:#fffaf1;--ink:#34435c;--blue:#4b82e8;--coral:#f28b62;--green:#39b77b;--shadow:0 10px 30px #33415c18}
 *{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(circle at 50% 0,#fff,var(--paper) 70%);color:var(--ink);font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}
 button{font:inherit;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:4px solid #ffbf47;outline-offset:4px}
-header{height:64px;display:flex;align-items:center;justify-content:center}.logo{font-size:clamp(22px,5vw,30px);font-weight:1000;letter-spacing:-1px}.logo span{color:var(--coral)}
+header{height:64px;display:flex;align-items:center;justify-content:center}
+.install-area{max-width:960px;margin:14px auto 18px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.install-btn{border:0;border-radius:18px;padding:13px 20px;background:#4b82e8;color:#fff;font-weight:900;font-size:16px;box-shadow:0 5px 0 #3266bd}
+.install-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #3266bd}
+.install-help{border:0;background:#fff;color:var(--ink);border-radius:16px;padding:12px 16px;font-weight:800;box-shadow:var(--shadow)}
+.install-note{display:none;max-width:620px;margin:0 auto 14px;padding:14px 18px;background:#fff;border:2px solid #e8edf5;border-radius:18px;line-height:1.5;font-size:14px}
+.install-note.open{display:block}
+.install-note ol{margin:8px 0 0;padding-left:22px}
+body.lesson-open .install-area,body.lesson-open .install-note{display:none}
+.logo{font-size:clamp(22px,5vw,30px);font-weight:1000;letter-spacing:-1px}.logo span{color:var(--coral)}
 main{width:min(100%,1040px);margin:auto;padding:8px 16px 28px}.screen{display:none}.screen.active{display:block}
 .animal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.2vw,20px);margin:10px auto;max-width:960px}
 .animal{border:2px solid #fff;background:#fff;border-radius:28px;min-height:clamp(150px,23vw,220px);box-shadow:var(--shadow);display:grid;place-items:center;padding:8px;transition:transform .16s}
@@ -48,7 +65,11 @@ body.lesson-open #lesson .round{background:#ffffffed}
 <body>
 <header><div class="logo">✏️ Minik <span>Çizgiler</span></div></header>
 <main>
-<section id="home" class="screen active"><div class="animal-grid" id="animals"></div></section>
+<section id="home" class="screen active">
+ <div class="install-area"><button class="install-btn" id="installApp" type="button">＋ Ana ekrana ekle</button><button class="install-help" id="installHelp" type="button" aria-expanded="false">Nasıl eklenir?</button></div>
+ <div class="install-note" id="installNote" aria-live="polite"></div>
+ <div class="animal-grid" id="animals"></div>
+</section>
 <section id="lesson" class="screen">
  <div class="topline"><button class="round" id="back" aria-label="Hayvan seçimine dön">‹</button><div class="dots" id="dots"></div>
  <div class="tools"><button class="round" id="voice" aria-label="Türkçe sesi değiştir">🎙️</button><button class="round" id="replay" aria-label="Adımı tekrar dinle">↻</button></div></div>
@@ -336,6 +357,29 @@ function validateLessonData(){
  return true;
 }
 validateLessonData();
+let deferredInstallPrompt=null;
+const installButton=document.getElementById('installApp');
+const installHelp=document.getElementById('installHelp');
+const installNote=document.getElementById('installNote');
+function showInstallHelp(){
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ installNote.innerHTML=ios
+ ? '<strong>iPhone ve iPad</strong><ol><li>Bu sayfayı Safari’de aç.</li><li>Paylaş simgesine dokun.</li><li>“Ana Ekrana Ekle” seçeneğini seç.</li><li>“Ekle” ile onayla.</li></ol>'
+ : '<strong>Android tablet ve telefon</strong><ol><li>Chrome’da bu sayfayı aç.</li><li>“Ana ekrana ekle” veya “Uygulamayı yükle” seçeneğine dokun.</li><li>Gerekirse “Yükle” ile onayla.</li></ol>';
+ installNote.classList.toggle('open');
+ installHelp.setAttribute('aria-expanded',installNote.classList.contains('open')?'true':'false');
+}
+installHelp.onclick=showInstallHelp;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;installButton.hidden=false;});
+window.addEventListener('appinstalled',()=>{installButton.hidden=true;installNote.textContent='Minik Çizgiler ana ekrana eklendi.';installNote.classList.add('open');deferredInstallPrompt=null;});
+installButton.onclick=async()=>{
+ if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;}
+ else showInstallHelp();
+};
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+
 function progress(){const n=stages(animal).length;document.getElementById('dots').innerHTML=Array.from({length:n},(_,i)=>'<i class="'+(i<step?'done':i===step?'on':'')+'"></i>').join('')}
 function draw(){
  const all=stages(animal),current=all[step];
