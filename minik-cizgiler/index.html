@@ -29,6 +29,20 @@ main{width:min(100%,1040px);margin:auto;padding:8px 16px 28px}.screen{display:no
 @keyframes celebrate{to{transform:translateY(-7px) rotate(2deg)}}.finish-actions{display:flex;justify-content:center;gap:16px;margin-top:18px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:650px){.animal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.animal{min-height:clamp(116px,29vw,155px);border-radius:22px;padding:4px}.animal svg{max-height:135px}header{height:56px}.round{width:46px;height:46px;flex-basis:46px}.stage{border-radius:23px}.preview{width:60px;height:60px;right:14px;top:14px}.actions{padding-top:13px}}
+body.lesson-open{overflow:hidden;background:#f8f4ec}
+body.lesson-open>header{display:none}
+body.lesson-open main{width:100%;max-width:none;margin:0;padding:0}
+body.lesson-open #lesson.screen.active{display:block;position:fixed;inset:0;z-index:20;background:#f8f4ec;overflow:hidden}
+body.lesson-open #lesson .topline{position:absolute;z-index:4;top:env(safe-area-inset-top,0px);left:0;right:0;padding:10px 14px;min-height:68px;background:linear-gradient(180deg,#fffdf5ee,transparent)}
+body.lesson-open #lesson .stage{position:absolute;inset:0;border:0;border-radius:0;padding:0;background:#f8f4ec;box-shadow:none;overflow:hidden}
+body.lesson-open #demo{width:100%;height:100%;max-height:100svh;aspect-ratio:auto;border-radius:0;background:#f8f4ec}
+body.lesson-open #lesson .preview{top:calc(env(safe-area-inset-top,0px) + 82px);right:16px;width:58px;height:58px}
+body.lesson-open #lesson .actions{position:absolute;z-index:5;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;justify-content:center;align-items:center;gap:16px;padding:12px 16px;background:linear-gradient(0deg,#fffdf5ee,transparent)}
+body.lesson-open #lesson .approve{width:clamp(150px,42vw,220px);height:72px;border-radius:26px;font-size:25px;display:flex;align-items:center;justify-content:center;gap:10px}
+body.lesson-open #lesson .approve span{font-size:17px;letter-spacing:1px}
+body.lesson-open #lesson .action{width:54px;height:54px;border-radius:18px;font-size:23px}
+body.lesson-open #lesson .round{background:#ffffffed}
+@media(orientation:landscape){body.lesson-open #demo{width:100vw;height:100svh}body.lesson-open #lesson .actions{left:auto;right:18px;bottom:20px;width:auto;background:none}body.lesson-open #lesson .topline{background:linear-gradient(90deg,#fffdf5ee,transparent)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style></head>
 <body>
@@ -38,8 +52,8 @@ main{width:min(100%,1040px);margin:auto;padding:8px 16px 28px}.screen{display:no
 <section id="lesson" class="screen">
  <div class="topline"><button class="round" id="back" aria-label="Hayvan seçimine dön">‹</button><div class="dots" id="dots"></div>
  <div class="tools"><button class="round" id="voice" aria-label="Türkçe sesi değiştir">🎙️</button><button class="round" id="replay" aria-label="Adımı tekrar dinle">↻</button></div></div>
- <div class="stage"><button class="preview" id="preview" aria-label="Bitmiş çizimi göster"></button><svg id="demo" viewBox="0 0 600 450" role="img" aria-label="Adım adım çizim gösterimi"></svg></div>
- <div class="actions"><button class="action" id="slower" aria-label="Ses hızını değiştir">🐢</button><button class="approve" id="next" aria-label="Bu adımı çizdim">✓</button><button class="action" id="repeat" aria-label="Adımı tekrar göster">▶</button></div><div class="sr-only" id="announcement" aria-live="polite"></div>
+ <div class="stage"><svg id="demo" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tam ekran adım adım çizim gösterimi"></svg><button class="preview" id="preview" aria-label="Bitmiş çizimi göster"></button>
+ <div class="actions"><button class="action" id="slower" aria-label="Ses hızını değiştir">🐢</button><button class="approve" id="next" aria-label="Bu adımı çizdim">✓ <span>DEVAM</span></button><button class="action" id="repeat" aria-label="Adımı tekrar göster">▶</button></div></div><div class="sr-only" id="announcement" aria-live="polite"></div>
 </section>
 <section id="finish" class="screen"><div class="done"><div class="stars">⭐ ⭐ ⭐</div><svg id="finished" viewBox="0 0 600 450" role="img" aria-label="Tamamlanan çizim"></svg><div class="finish-actions"><button class="round" id="again" aria-label="Başka hayvan seç">⌂</button><button class="approve" id="retry" aria-label="Aynı hayvanı yeniden çiz">↻</button></div></div></section>
 </main>
@@ -237,7 +251,7 @@ bear:['M155 375q145 25 290 0','M205 325q45 18 90 0'],
 fox:['M150 370q150 25 300 0','M205 320q45 18 90 0'],
 giraffe:['M165 370q135 22 270 0','M215 315q40 16 80 0']
 };
-function show(s){[home,lesson,finish].forEach(x=>x.classList.remove('active'));s.classList.add('active')}
+function show(s){[home,lesson,finish].forEach(x=>x.classList.remove('active'));s.classList.add('active');document.body.classList.toggle('lesson-open',s===lesson)}
 function make(tag,attrs){const e=document.createElementNS(NS,tag);Object.entries(attrs||{}).forEach(([k,v])=>e.setAttribute(k,v));return e}
 function addShape(target,key){const g=make('g',{});g.innerHTML=art[key].shape;target.appendChild(g)}
 function appendShade(target,key,defs){
@@ -246,8 +260,20 @@ function appendShade(target,key,defs){
  const closed=art[key].steps.flat().filter(d=>/[zZ]\\s*$/.test(d.trim()));
  closed.forEach(d=>clip.appendChild(make('path',{d,fill:'#fff',stroke:'none'})));
  defs.appendChild(clip);
- const shade=make('g',{fill:'#59677d',opacity:'.24',stroke:'none','clip-path':'url(#'+clipId+')'});
- shades[key].forEach(d=>shade.appendChild(make('path',{d})));
+ const light=make('linearGradient',{id:clipId+'-tone',x1:'0%',y1:'0%',x2:'20%',y2:'100%'});
+ light.appendChild(make('stop',{offset:'0%','stop-color':'#fff4d9','stop-opacity':'.06'}));
+ light.appendChild(make('stop',{offset:'45%','stop-color':'#7d8798','stop-opacity':'.12'}));
+ light.appendChild(make('stop',{offset:'100%','stop-color':'#35445e','stop-opacity':'.48'}));
+ defs.appendChild(light);
+ const hatch=make('pattern',{id:clipId+'-hatch',width:'13',height:'13',patternUnits:'userSpaceOnUse',patternTransform:'rotate(28)'});
+ hatch.appendChild(make('path',{d:'M0 0V13',stroke:'#34435c','stroke-width':'2','stroke-opacity':'.20'}));
+ defs.appendChild(hatch);
+ const shade=make('g',{'clip-path':'url(#'+clipId+')'});
+ shades[key].forEach(d=>{
+  shade.appendChild(make('path',{d,fill:'url(#'+clipId+'-tone)',stroke:'#34435c','stroke-width':'2','stroke-opacity':'.14'}));
+  shade.appendChild(make('path',{d,fill:'url(#'+clipId+'-hatch)',opacity:'.72'}));
+  shade.appendChild(make('path',{d,fill:'none',stroke:'#34435c','stroke-width':'5','stroke-opacity':'.10',transform:'translate(0 5)'}));
+ });
  target.appendChild(shade);
 }
 function finalArt(target,key){
