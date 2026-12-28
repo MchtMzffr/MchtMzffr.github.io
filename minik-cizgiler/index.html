@@ -237,20 +237,51 @@ bear:['Ayıcığın kafası için büyük, yuvarlak bir şekil çiz.','Başını
 fox:['Tilkinin yüzü için aşağı doğru daralan bir kafa şekli çiz.','Üstüne iki uzun, sivri kulak ekle.','Yüzün altına açık renkli yanak ve ağız bölgesini çiz.','Gözlerini ve küçük üçgen burnunu ekle.','Yanaklara ince tüy çizgileri ekle.'],
 giraffe:['Zürafanın uzun boynunu ve küçük kafasını tek taslakla çiz.','Başının üstüne iki kısa boynuz ve küçük kulak ekle.','Boynunun altından gövdesini ve dört uzun bacağını çiz.','İki gözünü ve küçük gülümsemesini ekle.','Boynuna ve gövdesine düzensiz benekler çiz.']
 };
-const shadows={
-cat:['M175 365q125 28 250 0','M205 320q30 15 60 4'],
-dog:['M150 365q150 28 300 0','M185 320q35 14 65 4'],
-fish:['M150 365q150 20 300 0','M230 300q45 22 90 0'],
-rabbit:['M165 370q135 24 270 0','M205 340q40 15 80 0'],
-lion:['M125 375q175 25 350 0','M190 325q45 18 85 0'],
-elephant:['M135 370q165 28 330 0','M190 320q40 16 80 0'],
-bird:['M165 365q120 24 240 0','M210 315q45 18 90 0'],
-turtle:['M150 365q150 24 300 0','M190 310q45 18 90 0'],
-butterfly:['M200 390q100 18 200 0','M235 330q35 18 70 0'],
-bear:['M155 375q145 25 290 0','M205 325q45 18 90 0'],
-fox:['M150 370q150 25 300 0','M205 320q45 18 90 0'],
-giraffe:['M165 370q135 22 270 0','M215 315q40 16 80 0']
+const lighting={
+cat:{shadow:['M190 285 Q300 330 410 285 Q390 350 300 365 Q210 350 190 285Z','M225 220 Q250 245 278 232 Q270 270 235 275Z'],highlight:['M205 145 Q255 105 300 112 Q270 132 245 165Z','M350 145 Q390 145 410 180 Q380 168 360 180Z'],bounce:['M235 315 Q300 345 365 315']},
+dog:{shadow:['M175 275 Q300 325 425 275 Q410 340 300 355 Q190 340 175 275Z','M180 210 Q205 245 225 235 Q220 270 190 265Z'],highlight:['M215 135 Q270 110 325 130 Q280 135 250 165Z','M365 155 Q400 160 410 190 Q385 178 370 190Z'],bounce:['M230 310 Q300 340 370 310']},
+fish:{shadow:['M170 250 Q285 325 410 250 Q360 315 250 315 Q200 295 170 250Z','M300 225 Q350 250 385 225 Q365 270 315 265Z'],highlight:['M180 185 Q260 110 350 155 Q285 150 220 215Z','M440 175 L500 145 L480 195Z'],bounce:['M205 270 Q275 300 345 270']},
+rabbit:{shadow:['M175 285 Q300 345 425 285 Q410 355 300 365 Q190 355 175 285Z','M205 155 Q235 185 255 175 Q250 205 220 205Z'],highlight:['M215 195 Q265 165 300 180 Q270 190 245 220Z','M350 190 Q390 185 405 220 Q375 210 355 225Z'],bounce:['M230 320 Q300 350 370 320']},
+lion:{shadow:['M145 275 Q300 340 455 275 Q440 365 300 385 Q160 365 145 275Z','M195 145 Q230 175 255 165 Q250 205 215 205Z'],highlight:['M190 105 Q250 65 315 90 Q270 105 235 140Z','M355 110 Q405 120 425 165 Q390 145 365 155Z'],bounce:['M205 320 Q300 360 395 320']},
+elephant:{shadow:['M165 275 Q300 330 435 275 L420 355 Q300 380 180 355Z','M285 260 Q315 290 300 330 Q275 345 280 310Z'],highlight:['M190 145 Q250 105 315 125 Q265 140 230 175Z','M370 150 Q410 165 415 205 Q390 185 375 195Z'],bounce:['M220 315 Q300 345 380 315']},
+bird:{shadow:['M165 275 Q280 325 395 270 Q375 335 280 350 Q200 340 165 275Z','M345 180 Q380 205 400 185 Q390 220 360 220Z'],highlight:['M185 190 Q245 140 310 170 Q255 175 220 220Z','M365 125 Q400 105 425 135 Q395 135 380 155Z'],bounce:['M215 300 Q285 330 350 295']},
+turtle:{shadow:['M170 275 Q300 345 430 275 Q405 365 300 380 Q195 365 170 275Z','M235 230 Q300 270 365 230 Q350 300 300 305 Q250 300 235 230Z'],highlight:['M205 205 Q270 125 350 175 Q290 175 245 230Z','M455 215 Q485 205 505 230 Q480 230 465 250Z'],bounce:['M220 320 Q300 355 380 320']},
+butterfly:{shadow:['M265 215 Q300 245 335 215 L325 345 Q300 370 275 345Z','M125 195 Q180 240 255 235 Q220 270 160 250Z','M345 235 Q420 240 475 195 Q440 265 380 270Z'],highlight:['M130 135 Q170 65 235 120 Q195 115 165 165Z','M365 120 Q430 65 470 135 Q430 115 395 165Z'],bounce:['M275 300 Q300 325 325 300']},
+bear:{shadow:['M175 285 Q300 345 425 285 Q410 365 300 375 Q190 365 175 285Z','M225 255 Q300 285 375 255 Q355 310 300 315 Q245 310 225 255Z'],highlight:['M205 145 Q260 100 320 125 Q275 140 240 175Z','M350 145 Q390 145 405 180 Q375 170 360 190Z'],bounce:['M225 320 Q300 350 375 320']},
+fox:{shadow:['M180 285 Q300 340 420 285 Q400 360 300 375 Q200 360 180 285Z','M240 225 Q300 265 360 225 Q345 285 300 295 Q255 285 240 225Z'],highlight:['M205 155 Q255 110 305 130 Q270 145 240 180Z','M355 150 Q390 155 405 185 Q380 175 365 195Z'],bounce:['M230 315 Q300 345 370 315']},
+giraffe:{shadow:['M215 285 Q300 315 390 285 L385 355 Q300 375 220 355Z','M265 130 Q300 155 335 130 Q325 180 300 190 Q275 180 265 130Z'],highlight:['M245 80 Q285 55 320 75 Q290 85 270 110Z','M335 210 Q370 200 390 225 Q360 220 345 245Z'],bounce:['M235 325 Q300 345 365 325']}
 };
+function show(s){[home,lesson,finish].forEach(x=>x.classList.remove('active'));s.classList.add('active');document.body.classList.toggle('lesson-open',s===lesson)}
+function make(tag,attrs){const e=document.createElementNS(NS,tag);Object.entries(attrs||{}).forEach(([k,v])=>e.setAttribute(k,v));return e}
+function addShape(target,key){const g=make('g',{});g.innerHTML=art[key].shape;target.appendChild(g)}
+function addOutline(target,key){const g=make('g',{'aria-hidden':'true'});g.innerHTML=art[key].shape;Array.from(g.children).forEach(el=>el.setAttribute('fill','none'));target.appendChild(g)}
+function appendShade(target,key,defs){
+ const clipId='silhouette-'+(target.id||'svg')+'-'+key;
+ const clip=make('clipPath',{id:clipId,clipPathUnits:'userSpaceOnUse'});
+ const closed=art[key].steps.flat().filter(d=>/[zZ]\\s*$/.test(d.trim()));
+ closed.forEach(d=>clip.appendChild(make('path',{d,fill:'#fff',stroke:'none'})));
+ defs.appendChild(clip);
+ const tone=make('linearGradient',{id:clipId+'-tone',x1:'0%',y1:'0%',x2:'18%',y2:'100%'});
+ tone.appendChild(make('stop',{offset:'0%','stop-color':'#53647b','stop-opacity':'.02'}));
+ tone.appendChild(make('stop',{offset:'48%','stop-color':'#56647a','stop-opacity':'.12'}));
+ tone.appendChild(make('stop',{offset:'100%','stop-color':'#27364e','stop-opacity':'.52'}));
+ defs.appendChild(tone);
+ const shine=make('linearGradient',{id:clipId+'-shine',x1:'0%',y1:'0%',x2:'85%',y2:'100%'});
+ shine.appendChild(make('stop',{offset:'0%','stop-color':'#fffdf0','stop-opacity':'.72'}));
+ shine.appendChild(make('stop',{offset:'100%','stop-color':'#fffdf0','stop-opacity':'.02'}));
+ defs.appendChild(shine);
+ const hatch=make('pattern',{id:clipId+'-hatch',width:'12',height:'12',patternUnits:'userSpaceOnUse',patternTransform:'rotate(28)'});
+ hatch.appendChild(make('path',{d:'M0 0V12',stroke:'#26364e','stroke-width':'1.6','stroke-opacity':'.22'}));
+ defs.appendChild(hatch);
+ const group=make('g',{'clip-path':'url(#'+clipId+')'});
+ lighting[key].shadow.forEach(d=>{
+  group.appendChild(make('path',{d,fill:'url(#'+clipId+'-tone)',stroke:'#26364e','stroke-width':'1.5','stroke-opacity':'.16'}));
+  group.appendChild(make('path',{d,fill:'url(#'+clipId+'-hatch)',opacity:'.48'}));
+ });
+ lighting[key].highlight.forEach(d=>group.appendChild(make('path',{d,fill:'url(#'+clipId+'-shine)',stroke:'#fffdf0','stroke-width':'1','stroke-opacity':'.45'})));
+ lighting[key].bounce.forEach(d=>group.appendChild(make('path',{d,fill:'none',stroke:'#fff4d5','stroke-width':'7','stroke-linecap':'round','stroke-opacity':'.32'})));
+ target.appendChild(group);
+}
 function show(s){[home,lesson,finish].forEach(x=>x.classList.remove('active'));s.classList.add('active');document.body.classList.toggle('lesson-open',s===lesson)}
 function make(tag,attrs){const e=document.createElementNS(NS,tag);Object.entries(attrs||{}).forEach(([k,v])=>e.setAttribute(k,v));return e}
 function addShape(target,key){const g=make('g',{});g.innerHTML=art[key].shape;target.appendChild(g)}
@@ -281,13 +312,15 @@ function finalArt(target,key){
  const defs=make('defs',{});
  target.appendChild(defs);
  target.appendChild(make('rect',{width:600,height:450,rx:24,fill:'#fffaf1'}));
- appendShade(target,key,defs);
  addShape(target,key);
+ appendShade(target,key,defs);
+ addOutline(target,key);
 }
 function stages(key){return [...art[key].steps.map(paths=>({kind:'line',paths})),{kind:'shadow'},{kind:'color'}]}
 function validateLessonData(){
  const keys=Object.keys(art);
  if(keys.length!==12)throw new Error('Lesson invariant failed: expected 12 animals');
+ for(const key of keys)if(!lighting[key]?.shadow?.length||!lighting[key]?.highlight?.length||!lighting[key]?.bounce?.length)throw new Error('Lighting invariant failed: '+key);
  for(const key of keys){
   if(!Array.isArray(art[key].steps)||art[key].steps.length!==5)throw new Error('Lesson invariant failed: '+key+' must have 5 drawing stages');
   if(!Array.isArray(proText[key])||proText[key].length!==7)throw new Error('Narration invariant failed: '+key+' must have 7 stages');
@@ -324,8 +357,9 @@ function draw(){
   current.paths.forEach(d=>active.appendChild(make('path',{d,class:'active-line'})));
   svg.appendChild(active);
  }else if(current.kind==='color'){
-  appendShade(svg,animal,defs);
   addShape(svg,animal);
+  appendShade(svg,animal,defs);
+  addOutline(svg,animal);
  }
  progress();
  document.getElementById('next').setAttribute('aria-label',step===all.length-1?'Çizimim bitti':'Bu adımı çizdim');
