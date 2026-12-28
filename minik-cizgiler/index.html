@@ -118,7 +118,7 @@ function draw(){
  }else{const g=make('g',{});g.innerHTML=art[animal].shape;svg.appendChild(g)}
  progress();document.getElementById('next').setAttribute('aria-label',step===all.length-1?'Çizimim bitti':'Bu adımı çizdim');
 }
-function loadVoices(){if(!('speechSynthesis'in window))return;voices=window.speechSynthesis.getVoices().filter(v=>/^tr[-_]/i.test(v.lang));if(voiceIndex>=voices.length)voiceIndex=0}
+function loadVoices(){if(!('speechSynthesis'in window))return;voices=window.speechSynthesis.getVoices().filter(v=>/^tr[-_]/i.test(v.lang)).sort((a,b)=>{const rank=v=>/natural|enhanced|premium|online|neural/i.test(v.name)?1:0;return rank(b)-rank(a)});if(voiceIndex>=voices.length)voiceIndex=0}
 if('speechSynthesis'in window){loadVoices();window.speechSynthesis.onvoiceschanged=loadVoices}
 function speak(t){announcement.textContent=t;if(!('speechSynthesis'in window))return;loadVoices();window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=speechRate;u.pitch=1.02;u.volume=1;if(voices.length)u.voice=voices[voiceIndex];setTimeout(()=>window.speechSynthesis.speak(u),80)}
 function instruction(){const n=stages(animal).length;if(step===n-1)return 'Şimdi çizimini renklendir. Önce ana rengi geniş alanlara boya. Göz, burun ve küçük ayrıntıları en son tamamla. Harika iş çıkardın!';if(step===n-2)return 'Şimdi hayvanının altına yumuşak bir gölge ekle. Kalemini hafif tut. Gövdenin bir kenarını biraz koyulaştırarak ona yuvarlaklık ver.';return narration[animal][Math.min(step,4)]}
