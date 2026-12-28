@@ -1,22 +1,28 @@
 # Minik Çizgiler
 
-4–6 yaş çocukları için, gerçek kâğıt üzerinde çizim yapmayı yönlendiren Türkçe çizim rehberi.
+4–6 yaş çocuklarının kendi kâğıtlarına çizebilmesi için Türkçe, adım adım çizim rehberi.
 
-## Bu sürüm
-- 12 hayvan: kedi, köpek, balık, tavşan, aslan, fil, kuş, kaplumbağa, kelebek, ayı, tilki ve zürafa.
-- Her hayvan için ayrı vektör çizimi ve hayvana özel temel çizim adımları.
-- Tamamlanan çizgiler soluk gösterilir; sıradaki çizgi animasyonla belirginleştirilir.
-- Çizgilerin başlangıç ve bitiş noktaları gösterilir.
-- Her dersin sonunda gölge ve renklendirme aşamaları bulunur.
-- Bitmiş çizim önizlemesi, tekrar oynatma ve büyük ilerleme kontrolü.
-- Cihazda bulunan Türkçe metin-konuşma sesleri arasında geçiş ve ses hızı kontrolü.
-- Mobil/tablet uyumlu, dış bağımlılıksız; GitHub Pages üzerinde çalışır.
+## Hayvan çizim akışı
+12 hayvan: kedi, köpek, balık, tavşan, aslan, fil, kuş, kaplumbağa, kelebek, ayı, tilki ve zürafa.
+
+Her hayvan aynı yedi aşamayı izler:
+1. Ana gövde formu
+2. Baş ve ayırt edici uzuvlar
+3. Bacaklar, yüzgeçler, kanatlar veya kuyruk gibi ek parçalar
+4. Yüz ve temel anatomi ayrıntıları
+5. Doku ve küçük çizgiler
+6. Gölgelendirme
+7. Renklendirme
+
+Çizim aşamalarında kullanılan vektör yolları bitmiş çizimin de kaynağıdır. Böylece final görselindeki konturlar, önceki adımlarda öğretilen konturlardan türetilir; ayrı bir ikinci çizim kopyası kullanılmaz.
 
 ## Çalıştırma
-GitHub Pages üzerinden `/minik-cizgiler/` yolunda yayınlanır. Derleme veya üçüncü taraf JavaScript bağımlılığı gerektirmez.
+GitHub Pages: `/minik-cizgiler/`. Harici JavaScript bağımlılığı veya derleme adımı yoktur.
 
-## Doğrulama sınırları
-- Çizim, çocuğun önündeki gerçek kâğıda yapılır; kamera ile otomatik çizim tanıma bu sürümde yoktur.
-- Ses kalitesi ve seçilebilir Türkçe ses sayısı işletim sistemi/tarayıcıda kurulu seslere bağlıdır. Uygulama yeni bir ses motoru veya profesyonel kayıt üretmez.
-- Çizim animasyonları uygulama içindeki SVG vektörlerinden oluşturulur; profesyonel sanatçı tarafından çekilmiş video değildir.
-- Çocuk deneyimi için gerçek kullanıcı testi (4–6 yaş çocuk ve ebeveyn gözlemi) ayrıca yapılmalıdır.
+## Doğrulama ve sınırlar
+- Her hayvanın 7 aşamalı akışı kod simülasyonuyla kontrol edilir.
+- Her hayvanın son görselindeki SVG yol sayısı, öğretilen adımlardaki yol sayısıyla eşleşir.
+- Gölge aşaması ile renk aşaması ayrı adımlardır; bitmiş görselde gölge korunur.
+- Bu otomatik kontroller anatomik doğruluğu veya çocukların kâğıt üzerindeki çizim başarısını kanıtlamaz. Bunlar için çizim uzmanı incelemesi ve 4–6 yaş çocuklarla gözlemli kullanılabilirlik testi gerekir.
+- Uygulama çocuğun kâğıt üzerindeki çizimini kamera ile doğrulamaz.
+- Türkçe ses kalitesi cihazda kurulu tarayıcı/işletim sistemi seslerine bağlıdır.
