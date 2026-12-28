@@ -73,7 +73,7 @@ art.giraffe.shape += '<path d="M205 315v95h35v-92m120-3v95h35v-95" fill="#f1c45d
 /* Per-animal lesson corrections: each taught part must appear in the final illustration. */
 art.cat.steps[4].unshift('M190 305Q300 265 410 305Q455 365 405 420H195Q145 365 190 305Z');
 art.dog.steps[4].unshift('M175 285Q300 250 425 285Q465 350 420 415H180Q135 350 175 285Z');
-art.elephant.shape = '<path d="M150 340v35h75v-35m150 0v35h75v-35" fill="#9bc7d8" stroke="#34405b" stroke-width="9" stroke-linejoin="round"/>' + art.elephant.shape.replace(/<path d="M180 305[\s\S]*?<\/path>/,'');
+art.elephant.shape = '<path d="M150 340v35h75v-35m150 0v35h75v-35" fill="#9bc7d8" stroke="#34405b" stroke-width="9" stroke-linejoin="round"/>' + art.elephant.shape.replace('<path d="M180 305v90q0 18 22 18h38v-105m120-3v108q0 18 22 18h38v-110" fill="#9bc7d8" stroke="#34405b" stroke-width="9" stroke-linejoin="round"/>','');
 art.giraffe.steps[2].push('M205 315v95h35v-92m120-3v95h35v-95');
 art.butterfly.steps[0]=['M300 145v215'];
 art.butterfly.steps[1]=['M300 145q-20-25 0-38q20 13 0 38'];
