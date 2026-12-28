@@ -26,3 +26,21 @@ GitHub Pages: `/minik-cizgiler/`. Harici JavaScript bağımlılığı veya derle
 - Bu otomatik kontroller anatomik doğruluğu veya çocukların kâğıt üzerindeki çizim başarısını kanıtlamaz. Bunlar için çizim uzmanı incelemesi ve 4–6 yaş çocuklarla gözlemli kullanılabilirlik testi gerekir.
 - Uygulama çocuğun kâğıt üzerindeki çizimini kamera ile doğrulamaz.
 - Türkçe ses kalitesi cihazda kurulu tarayıcı/işletim sistemi seslerine bağlıdır.
+
+
+## Telefon ve tablet ana ekranına ekleme
+
+Uygulama HTTPS üzerinden açıldığında ana ekrana eklenebilir ve PWA olarak bağımsız pencerede çalışır.
+
+### iPhone / iPad
+1. Uygulamayı Safari'de açın: https://mchtmzffr.github.io/minik-cizgiler/
+2. Paylaş düğmesine dokunun.
+3. **Ana Ekrana Ekle** seçeneğini seçin.
+4. **Ekle** ile onaylayın.
+
+### Android telefon / tablet
+1. Uygulamayı Chrome'da açın.
+2. Tarayıcı menüsünden **Uygulamayı yükle** veya **Ana ekrana ekle** seçeneğini seçin.
+3. Onaylayın.
+
+İlk açılışta uygulama kabuğu önbelleğe alınır; daha sonra internet bağlantısı kesilse de ana çizim ekranı açılabilir. İlk kurulum ve önbellek oluşturma için internet bağlantısı gerekir.
