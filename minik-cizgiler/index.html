@@ -167,7 +167,27 @@ bear:['Ayıcığın dış hattını çiz.','İki yuvarlak kulağı ekle.','Kısa
 fox:['Tilkinin başını ve sivri kulaklarını çiz.','Yüzünün açık renkli alt bölümünü ekle.','Gövdeye inen yan çizgileri tamamla.','Gözleri ve küçük burnu yerleştir.','Kulak ve yanak tüylerini ekle.','Çene altına gölge ver.','Gövdeyi turuncu, yüz altını krem boya.'],
 giraffe:['Uzun boyun ve gövde dış hattını çiz.','Boynuzları ve kulakları ekle.','Dört uzun bacağı tamamla.','Gözleri ve ağzı çiz.','Boyun ve gövde beneklerini ekle.','Boynun yanına ve karın altına gölge ver.','Ana rengi sarı boya; benekleri kahverengi bırak.']
 };
-for(const [key,[color,steps]] of Object.entries(pro)){art[key].steps=steps;art[key].shape=steps.flat().map(d=>'<path d="'+d+'" fill="'+(d.includes('Z')?color:'none')+'" stroke="#34435c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>').join('')}
+const partFills={
+cat:{'0:0':'#e9a65d','1:0':'#e9a65d','1:1':'#e9a65d','3:1':'#e98f9e'},
+dog:{'0:0':'#c98d5d','1:0':'#ad704c','1:1':'#ad704c','3:1':'#34435c'},
+fish:{'0:0':'#67c5e8','1:0':'#f2a45e','1:1':'#f2a45e','1:2':'#f2a45e','2:0':'#8bd6ee'},
+rabbit:{'0:0':'#f2eee8','1:0':'#f2eee8','1:1':'#f2eee8','3:1':'#e98f9e'},
+lion:{'0:0':'#e7a13c','1:0':'#f6d58f','3:1':'#76503c'},
+elephant:{'0:0':'#9bc7d7','1:0':'#a9d2df','1:1':'#a9d2df'},
+bird:{'0:0':'#77c9e9','1:0':'#4d9bc9','1:1':'#f2a94a','2:0':'#4d9bc9'},
+turtle:{'0:0':'#d7a65c','1:0':'#74bd72'},
+butterfly:{'0:0':'#b79be8','0:1':'#b79be8','1:0':'#d8c9f4','1:1':'#d8c9f4','4:0':'#f3c65c','4:1':'#f3c65c'},
+bear:{'0:0':'#b98255','1:0':'#b98255','1:1':'#b98255','3:1':'#e8c39a','3:2':'#34435c'},
+fox:{'0:0':'#e98b45','1:0':'#fff1d9','3:1':'#34435c'},
+giraffe:{'0:0':'#f1c45d','1:0':'#f1c45d','4:0':'#9b642e','4:1':'#9b642e'}
+};
+for(const [key,[color,steps]] of Object.entries(pro)){
+ art[key].steps=steps;
+ art[key].shape=steps.flatMap((group,si)=>group.map((d,pi)=>{
+  const fill=partFills[key]?.[si+':'+pi]||'none';
+  return '<path d="'+d+'" fill="'+fill+'" stroke="#34435c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>';
+ })).join('');
+}
 
 let animal='cat',step=0,voiceIndex=0,voices=[],speechRate=.88,previewVisible=false;
 const NS='http://www.w3.org/2000/svg';
@@ -205,22 +225,63 @@ giraffe:['M165 370q135 22 270 0','M215 315q40 16 80 0']
 function show(s){[home,lesson,finish].forEach(x=>x.classList.remove('active'));s.classList.add('active')}
 function make(tag,attrs){const e=document.createElementNS(NS,tag);Object.entries(attrs||{}).forEach(([k,v])=>e.setAttribute(k,v));return e}
 function addShape(target,key){const g=make('g',{});g.innerHTML=art[key].shape;target.appendChild(g)}
-function finalArt(target,key){target.innerHTML='';target.appendChild(make('rect',{width:600,height:450,rx:24,fill:'#fffaf1'}));addShape(target,key);const shade=make('g',{fill:'#59677d',opacity:'.28',stroke:'none'});shades[key].forEach(d=>shade.appendChild(make('path',{d})));target.appendChild(shade)}
+function appendShade(target,key,defs){
+ const clipId='silhouette-'+key;
+ const clip=make('clipPath',{id:clipId,clipPathUnits:'userSpaceOnUse'});
+ const closed=art[key].steps.flat().filter(d=>/[zZ]\\s*$/.test(d.trim()));
+ closed.forEach(d=>clip.appendChild(make('path',{d,fill:'#fff',stroke:'none'})));
+ defs.appendChild(clip);
+ const shade=make('g',{fill:'#59677d',opacity:'.24',stroke:'none','clip-path':'url(#'+clipId+')'});
+ shades[key].forEach(d=>shade.appendChild(make('path',{d})));
+ target.appendChild(shade);
+}
+function finalArt(target,key){
+ target.innerHTML='';
+ const defs=make('defs',{});
+ target.appendChild(defs);
+ target.appendChild(make('rect',{width:600,height:450,rx:24,fill:'#fffaf1'}));
+ appendShade(target,key,defs);
+ addShape(target,key);
+}
 function stages(key){return [...art[key].steps.map(paths=>({kind:'line',paths})),{kind:'shadow'},{kind:'color'}]}
+function validateLessonData(){
+ const keys=Object.keys(art);
+ if(keys.length!==12)throw new Error('Lesson invariant failed: expected 12 animals');
+ for(const key of keys){
+  if(!Array.isArray(art[key].steps)||art[key].steps.length!==5)throw new Error('Lesson invariant failed: '+key+' must have 5 drawing stages');
+  if(!Array.isArray(proText[key])||proText[key].length!==7)throw new Error('Narration invariant failed: '+key+' must have 7 stages');
+  if(!Array.isArray(shades[key])||!shades[key].length)throw new Error('Shadow invariant failed: '+key);
+  if(stages(key).length!==7)throw new Error('Stage invariant failed: '+key);
+ }
+ return true;
+}
+validateLessonData();
 function progress(){const n=stages(animal).length;document.getElementById('dots').innerHTML=Array.from({length:n},(_,i)=>'<i class="'+(i<step?'done':i===step?'on':'')+'"></i>').join('')}
 function draw(){
- const all=stages(animal),current=all[step];svg.innerHTML='';
- const defs=make('defs',{}),grad=make('linearGradient',{id:'paper',x1:'0',y1:'0',x2:'0',y2:'1'});
- grad.appendChild(make('stop',{offset:'0%','stop-color':'#fffefa'}));grad.appendChild(make('stop',{offset:'100%','stop-color':'#fff7ed'}));defs.appendChild(grad);svg.appendChild(defs);
+ const all=stages(animal),current=all[step];
+ svg.innerHTML='';
+ const defs=make('defs',{});
+ const grad=make('linearGradient',{id:'paper',x1:'0',y1:'0',x2:'0',y2:'1'});
+ grad.appendChild(make('stop',{offset:'0%','stop-color':'#fffefa'}));
+ grad.appendChild(make('stop',{offset:'100%','stop-color':'#fff7ed'}));
+ defs.appendChild(grad);
+ svg.appendChild(defs);
  svg.appendChild(make('rect',{width:600,height:450,rx:22,fill:'url(#paper)'}));
+ if(current.kind==='shadow')appendShade(svg,animal,defs);
  const lineGroups=all.filter(x=>x.kind==='line'),done=make('g',{});
  lineGroups.slice(0,Math.min(step,lineGroups.length)).forEach(group=>group.paths.forEach(d=>done.appendChild(make('path',{d,class:'guide'}))));
  if(step>=lineGroups.length)lineGroups.forEach(group=>group.paths.forEach(d=>done.appendChild(make('path',{d,class:'guide'}))));
  svg.appendChild(done);
- if(current.kind==='line'){const active=make('g',{});current.paths.forEach(d=>active.appendChild(make('path',{d,class:'active-line'})));svg.appendChild(active)}
- else if(current.kind==='shadow'){const shade=make('g',{fill:'#59677d',opacity:'.28',stroke:'none'});shades[animal].forEach(d=>shade.appendChild(make('path',{d})));svg.appendChild(shade)}
- else{const g=make('g',{});g.innerHTML=art[animal].shape;svg.appendChild(g);const shade=make('g',{fill:'#59677d',opacity:'.28',stroke:'none'});shades[animal].forEach(d=>shade.appendChild(make('path',{d})));svg.appendChild(shade)}
- progress();document.getElementById('next').setAttribute('aria-label',step===all.length-1?'Çizimim bitti':'Bu adımı çizdim');
+ if(current.kind==='line'){
+  const active=make('g',{});
+  current.paths.forEach(d=>active.appendChild(make('path',{d,class:'active-line'})));
+  svg.appendChild(active);
+ }else if(current.kind==='color'){
+  appendShade(svg,animal,defs);
+  addShape(svg,animal);
+ }
+ progress();
+ document.getElementById('next').setAttribute('aria-label',step===all.length-1?'Çizimim bitti':'Bu adımı çizdim');
 }
 function loadVoices(){if(!('speechSynthesis'in window))return;voices=window.speechSynthesis.getVoices().filter(v=>/^tr[-_]/i.test(v.lang)).sort((a,b)=>{const rank=v=>/natural|enhanced|premium|online|neural/i.test(v.name)?1:0;return rank(b)-rank(a)});if(voiceIndex>=voices.length)voiceIndex=0}
 if('speechSynthesis'in window){loadVoices();window.speechSynthesis.onvoiceschanged=loadVoices}
