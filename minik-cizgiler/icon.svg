@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#fff7e8"/>
+<circle cx="256" cy="250" r="174" fill="#eaf4ff"/>
+<path d="M151 194 130 105q-5-25 20-11l78 55q28-9 56 0l78-55q25-14 20 11l-21 89q26 46 14 105-21 102-119 102T137 299q-12-59 14-105Z" fill="#f3a85b" stroke="#34435c" stroke-width="17" stroke-linejoin="round"/>
+<path d="M157 159 147 117l62 43m146-1 10-42-62 43" fill="#f3a85b" stroke="#34435c" stroke-width="13" stroke-linejoin="round"/>
+<path d="M203 247q18-20 36 0m34 0q18-20 36 0" fill="none" stroke="#34435c" stroke-width="13" stroke-linecap="round"/>
+<path d="M245 280q11-12 22 0-11 15-22 0Z" fill="#ef8e9c"/>
+<path d="M256 293q-20 22-42 3m42-3q20 22 42 3" fill="none" stroke="#34435c" stroke-width="11" stroke-linecap="round"/>
+<path d="m111 375 48-48 26 26-48 48q-17 17-34 0t8-26Z" fill="#4b82e8" stroke="#34435c" stroke-width="10" stroke-linejoin="round"/>
+<path d="m150 336 26 26" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+<circle cx="393" cy="365" r="22" fill="#f28b62"/><path d="m393 327 0-17m0 110v-17m38-38h17m-110 0h17m65-27 12-12m-78 78 12-12m0-54-12-12m78 78-12-12" stroke="#f28b62" stroke-width="9" stroke-linecap="round"/>
+</svg>
