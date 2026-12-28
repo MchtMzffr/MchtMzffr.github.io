@@ -258,7 +258,7 @@ function addOutline(target,key){const g=make('g',{'aria-hidden':'true'});g.inner
 function appendShade(target,key,defs){
  const clipId='silhouette-'+(target.id||'svg')+'-'+key;
  const clip=make('clipPath',{id:clipId,clipPathUnits:'userSpaceOnUse'});
- const closed=art[key].steps.flat().filter(d=>/[zZ]\\s*$/.test(d.trim()));
+ const closed=art[key].steps.flat().filter(d=>/[zZ]\s*$/.test(d.trim()));
  closed.forEach(d=>clip.appendChild(make('path',{d,fill:'#fff',stroke:'none'})));
  defs.appendChild(clip);
  const tone=make('linearGradient',{id:clipId+'-tone',x1:'0%',y1:'0%',x2:'18%',y2:'100%'});
