@@ -77,6 +77,98 @@ art.elephant.shape = '<path d="M150 340v35h75v-35m150 0v35h75v-35" fill="#9bc7d8
 art.giraffe.steps[2].push('M205 315v95h35v-92m120-3v95h35v-95');
 art.butterfly.steps[0]=['M300 145v215'];
 art.butterfly.steps[1]=['M300 145q-20-25 0-38q20 13 0 38'];
+
+const pro={
+cat:['#e9a65d',[
+['M170 290 C170 220 220 180 300 180 C390 180 445 235 445 305 C445 370 390 395 300 395 C215 395 170 360 170 290Z'],
+['M190 220 L170 120 L250 175Z','M350 175 L430 120 L410 220Z','M420 320 Q500 350 500 275 Q500 245 475 235'],
+['M210 340 L205 400 M265 375 L265 410 M350 375 L350 410 M410 335 L415 400'],
+['M220 245 Q240 220 260 245 M340 245 Q360 220 380 245','M285 275 L300 287 L315 275 Q300 305 285 275Z','M300 300 Q280 325 260 305 M300 300 Q320 325 340 305'],
+['M205 280 L135 265 M205 300 L130 310 M395 280 L465 265 M395 300 L470 310']]],
+dog:['#c98d5d',[
+['M145 285 Q150 200 270 190 Q390 185 450 270 Q475 350 410 385 L190 385 Q130 355 145 285Z'],
+['M185 220 Q120 165 135 270 Q145 320 205 305Z','M390 220 Q465 160 465 265 Q455 315 400 305Z','M430 270 Q505 260 485 205'],
+['M195 350 L185 405 L235 405 L245 365 M345 365 L355 405 L405 405 L395 345'],
+['M260 245 Q280 225 295 245 M345 245 Q365 225 380 245','M295 275 Q325 250 350 275 Q340 305 315 300Z','M325 300 Q300 330 280 305 M325 300 Q350 330 370 305'],
+['M165 300 Q200 315 225 300 M240 205 Q300 180 365 205']]],
+fish:['#67c5e8',[
+['M95 245 Q200 105 430 245 Q200 385 95 245Z'],
+['M420 245 L540 145 L540 345Z','M260 145 Q310 65 365 150Z','M260 345 Q310 425 365 340Z'],
+['M245 245 Q300 190 355 245 Q300 300 245 245Z'],
+['M180 220 Q195 200 210 220 M130 260 Q150 280 170 260'],
+['M265 175 Q285 195 265 215 M320 165 Q340 185 320 205 M370 190 Q390 210 370 230 M265 275 Q285 295 265 315']]],
+rabbit:['#f2eee8',[
+['M175 280 Q175 165 300 165 Q430 165 430 285 Q430 395 300 395 Q175 395 175 280Z'],
+['M225 175 Q145 0 205 20 Q265 35 270 175Z','M330 175 Q335 35 395 20 Q455 0 375 175Z'],
+['M210 350 Q160 370 185 410 Q220 430 250 385 M350 385 Q380 430 415 410 Q440 370 390 350'],
+['M235 250 Q250 230 265 250 M335 250 Q350 230 365 250','M285 280 L300 292 L315 280 Q300 310 285 280Z','M300 305 Q275 330 255 310 M300 305 Q325 330 345 310'],
+['M205 70 Q230 100 245 160 M355 160 Q375 100 400 70']]],
+lion:['#e7a13c',[
+['M300 65 Q430 65 490 175 Q535 285 445 370 Q365 440 265 415 Q135 395 105 275 Q80 150 190 85 Q245 45 300 65Z'],
+['M300 125 Q400 125 430 215 Q455 320 365 365 Q300 400 230 365 Q155 325 175 220 Q195 125 300 125Z'],
+['M205 375 Q185 420 155 410 M395 375 Q415 420 445 410'],
+['M245 225 Q265 205 280 225 M320 225 Q340 205 360 225','M280 265 Q300 245 320 265 Q310 290 290 290Z','M300 290 Q275 320 255 300 M300 290 Q325 320 345 300'],
+['M165 160 L125 135 M435 160 L475 135 M125 255 L85 255 M475 255 L515 255 M170 345 L135 370 M430 345 L465 370']]],
+elephant:['#9bc7d7',[
+['M145 220 Q145 100 300 100 Q455 100 455 220 L445 345 Q300 385 155 345Z'],
+['M170 185 Q75 100 75 235 Q80 315 190 295Z','M430 185 Q525 100 525 235 Q520 315 410 295Z'],
+['M185 330 L175 405 L230 405 L240 350 M360 350 L370 405 L425 405 L415 330'],
+['M300 225 Q345 260 310 305 Q275 345 320 375','M235 185 Q250 165 265 185 M335 185 Q350 165 365 185'],
+['M275 355 Q290 370 305 355 M320 255 Q350 285 325 310']]],
+bird:['#77c9e9',[
+['M125 265 Q140 155 270 145 Q400 135 435 245 Q455 335 340 365 Q205 395 145 320Z'],
+['M335 185 Q390 75 460 135 Q500 185 425 245Z','M425 205 L545 240 L425 275Z'],
+['M200 265 Q280 155 370 260 Q295 355 200 265Z','M250 350 L235 405 M325 355 L325 405 M215 405 L250 405 M305 405 L340 405'],
+['M385 180 Q405 160 420 180','M460 240 Q475 250 460 260'],
+['M220 280 Q280 235 345 275 M235 305 Q280 275 325 305']]],
+turtle:['#d7a65c',[
+['M120 255 Q145 135 295 125 Q435 125 470 245 Q470 355 300 365 Q135 365 120 255Z'],
+['M425 235 Q480 180 530 225 Q570 270 520 310 Q465 335 425 290Z'],
+['M180 315 L145 380 Q185 405 225 350 M355 350 L395 405 Q435 400 415 345 M220 330 L205 385'],
+['M495 245 Q510 230 525 245 M495 280 Q515 300 535 280'],
+['M175 220 L240 155 L305 215 L370 155 L430 225 M155 280 L230 325 L300 285 L375 325 L445 280']]],
+butterfly:['#b79be8',[
+['M300 155 Q220 30 135 85 Q60 145 115 245 Q165 320 285 270Z','M300 155 Q380 30 465 85 Q540 145 485 245 Q435 320 315 270Z'],
+['M285 270 Q175 260 160 365 Q240 415 300 305Z','M315 270 Q425 260 440 365 Q360 415 300 305Z'],
+['M300 125 Q270 80 275 55 M300 125 Q330 80 325 55','M300 130 L300 325'],
+['M155 160 Q210 115 255 205 M445 160 Q390 115 345 205','M190 300 Q235 285 265 315 M410 300 Q365 285 335 315'],
+['M300 160 Q250 185 300 220 Q350 185 300 160Z','M300 245 Q260 265 300 290 Q340 265 300 245Z']]],
+bear:['#b98255',[
+['M155 245 Q155 85 300 85 Q445 85 445 245 Q445 395 300 395 Q155 395 155 245Z'],
+['M175 150 Q125 55 205 65 Q255 75 235 165Z','M365 165 Q345 75 395 65 Q475 55 425 150Z'],
+['M195 340 Q150 375 180 415 L250 390 M350 390 L420 415 Q450 375 405 340'],
+['M235 225 Q250 205 265 225 M335 225 Q350 205 365 225','M240 270 Q300 225 360 270 Q365 345 300 350 Q235 345 240 270Z','M280 270 Q300 250 320 270 Q300 295 280 270Z'],
+['M265 315 Q300 330 335 315']]],
+fox:['#e98b45',[
+['M145 165 L110 45 L245 120 Q300 85 355 120 L490 45 L455 165 Q495 290 410 350 Q350 395 300 395 Q250 395 190 350 Q105 290 145 165Z'],
+['M210 280 Q300 330 390 280 Q370 380 300 395 Q230 380 210 280Z'],
+['M220 345 Q190 395 155 410 M380 345 Q410 395 445 410'],
+['M230 220 Q250 200 270 220 M330 220 Q350 200 370 220','M280 270 Q300 250 320 270 Q310 295 290 295Z'],
+['M150 165 L110 45 L245 120 M455 165 L490 45 L355 120','M175 260 Q205 275 230 260 M425 260 Q395 275 370 260']]],
+giraffe:['#f1c45d',[
+['M235 165 Q220 105 250 75 Q280 45 340 60 Q390 75 380 145 L365 250 Q445 270 445 355 L155 355 Q155 270 235 250Z'],
+['M245 90 Q185 50 180 110 Q200 150 240 135 M375 95 Q430 50 440 110 Q415 150 380 140','M270 70 L260 20 M350 70 L360 20'],
+['M185 325 L175 415 L225 415 L235 345 M365 345 L380 415 L430 415 L415 325'],
+['M270 155 Q285 135 300 155 M330 155 Q345 135 360 155','M290 195 Q310 210 330 195'],
+['M250 225 Q275 200 295 230 Q280 255 255 250Z M335 225 Q360 200 380 230 Q365 255 340 250Z','M245 285 Q275 265 295 295 Q275 320 250 310Z M335 285 Q360 265 380 295 Q360 320 340 310Z']]]
+};
+const shades={cat:['M190 340 Q300 385 420 340 Q390 390 300 390 Q220 390 190 340Z'],dog:['M165 335 Q300 380 430 330 L410 370 Q300 400 185 370Z'],fish:['M145 315 Q290 355 425 270 Q380 340 250 350Z'],rabbit:['M195 350 Q300 390 400 350 L375 390 Q290 410 210 390Z'],lion:['M175 330 Q300 390 425 330 L395 390 Q300 420 205 390Z'],elephant:['M170 325 Q300 370 430 325 L420 355 Q300 390 180 355Z'],bird:['M165 315 Q285 365 410 305 L380 350 Q270 375 185 350Z'],turtle:['M155 305 Q300 355 440 295 L415 340 Q300 375 175 340Z'],butterfly:['M130 210 Q200 295 280 255 Q220 315 150 275Z','M470 210 Q400 295 320 255 Q380 315 450 275Z'],bear:['M190 330 Q300 380 410 330 L390 370 Q300 400 210 370Z'],fox:['M190 315 Q300 370 410 315 L390 355 Q300 390 210 355Z'],giraffe:['M185 330 Q300 360 420 330 L410 355 Q300 380 195 355Z']};
+const proText={
+cat:['Gövdenin büyük oval dış çizgisini çiz.','Başını ekle; iki kulağı aynı yükseklikte tut. Kuyruğu arkaya kıvır.','Dört bacağı gövdenin altından çıkar.','Gözleri, burnu ve ağzı yüzün ortasına yerleştir.','Bıyıkları ve yüz çevresindeki çizgileri tamamla.','Gövdenin alt kısmına hafif gölge ekle.','Gövdeyi turuncu, kulak içlerini pembe boya.'],
+dog:['Yatay, tombul gövdeyi çiz.','Başını, sarkık kulaklarını ve kuyruğunu ekle.','Dört bacağı gövdenin altına yerleştir.','Gözleri, burun ucunu ve ağzını çiz.','Yanak ve gövde kıvrımlarını tamamla.','Gövdenin alt kenarına gölge ekle.','Gövdeyi kahverengi, ağız çevresini açık boya.'],
+fish:['Yatay balık gövdesini çiz.','Kuyruğu ve üst-alt yüzgeçleri ekle.','Yan yüzgeci gövdenin ortasına yerleştir.','Gözü ve ağzı çiz.','Solungaç ve pul çizgilerini ekle.','Gövdenin altına gölge ekle.','Gövdeyi mavi, yüzgeçleri turuncu boya.'],
+rabbit:['Yuvarlak gövde ve başı çiz.','İki uzun kulağı başın üstünden çıkar.','Arka ve ön ayakları tamamla.','Gözleri, burnu ve ağzı yerleştir.','Kulak içi ve yanak çizgilerini ekle.','Gövdenin altına hafif gölge ekle.','Gövdeyi krem, kulak içlerini pembe boya.'],
+lion:['Yelenin büyük dış şeklini çiz.','Yelenin içine yüzün yuvarlak sınırını çiz.','Alt tarafta iki ön patiyi tamamla.','Gözleri, burnu ve ağzı yerleştir.','Yele çevresine kısa tüy çizgileri ekle.','Yelenin altına gölge ver.','Yeleye altın sarısı, yüze krem rengi ver.'],
+elephant:['Büyük baş ve gövde dış hattını çiz.','İki büyük kulağı başın yanlarına ekle.','Dört kısa bacağı çiz.','Hortumu kıvır; gözleri ekle.','Hortum ve ayak çizgilerini tamamla.','Karın altına gölge ver.','Gövdeyi gri-mavi boya; kulak içlerini koyulaştır.'],
+bird:['Yatay, tombul gövdeyi çiz.','Başını, gagasını ve kuyruğu ekle.','Kanadı ve iki ayağı çiz.','Gözünü ve gaga çizgisini tamamla.','Kanat tüylerini ekle.','Kanadın altına gölge ver.','Gövdeyi mavi, gagayı ve ayakları sarı boya.'],
+turtle:['Kaplumbağanın büyük kabuğunu çiz.','Başını kabuğun sağ yanına ekle.','Dört kısa bacağını çiz.','Gözünü ve ağzını yerleştir.','Kabuğun plakalarını bölümlere ayır.','Kabuğun alt kenarına gölge ekle.','Kabuğu kahverengi, baş ve bacakları yeşil boya.'],
+butterfly:['İki büyük üst kanadı çiz.','İki küçük alt kanadı ekle.','Ortadaki gövdeyi ve iki anteni çiz.','Kanat desenlerini iki yana dengeli yerleştir.','Kanatların iç süslerini tamamla.','Kanat diplerine hafif gölge ekle.','Kanatları mor ve lila tonlarıyla boya.'],
+bear:['Ayıcığın dış hattını çiz.','İki yuvarlak kulağı ekle.','Kısa kollarını ve ayaklarını çiz.','Ağız çevresini, gözleri ve burnu yerleştir.','Ağız ve yanak çizgilerini tamamla.','Çene altına gölge ekle.','Gövdeyi kahverengi, ağız çevresini bej boya.'],
+fox:['Tilkinin başını ve sivri kulaklarını çiz.','Yüzünün açık renkli alt bölümünü ekle.','Gövdeye inen yan çizgileri tamamla.','Gözleri ve küçük burnu yerleştir.','Kulak ve yanak tüylerini ekle.','Çene altına gölge ver.','Gövdeyi turuncu, yüz altını krem boya.'],
+giraffe:['Uzun boyun ve gövde dış hattını çiz.','Boynuzları ve kulakları ekle.','Dört uzun bacağı tamamla.','Gözleri ve ağzı çiz.','Boyun ve gövde beneklerini ekle.','Boynun yanına ve karın altına gölge ver.','Ana rengi sarı boya; benekleri kahverengi bırak.']
+};
+for(const [key,[color,steps]] of Object.entries(pro)){art[key].steps=steps;art[key].shape=steps.flat().map(d=>'<path d="'+d+'" fill="'+(d.trim().endsWith('Z')?color:'none')+'" stroke="#34435c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>').join('')}
+
 let animal='cat',step=0,voiceIndex=0,voices=[],speechRate=.88,previewVisible=false;
 const NS='http://www.w3.org/2000/svg';
 const home=document.getElementById('home'),lesson=document.getElementById('lesson'),finish=document.getElementById('finish');
@@ -114,29 +206,26 @@ function show(s){[home,lesson,finish].forEach(x=>x.classList.remove('active'));s
 function make(tag,attrs){const e=document.createElementNS(NS,tag);Object.entries(attrs||{}).forEach(([k,v])=>e.setAttribute(k,v));return e}
 function addShape(target,key){const g=make('g',{});g.innerHTML=art[key].shape;target.appendChild(g)}
 function finalArt(target,key){target.innerHTML='';target.appendChild(make('rect',{width:600,height:450,rx:24,fill:'#fffaf1'}));addShape(target,key)}
-function stages(key){
- const a=art[key],out=a.steps.map(x=>Array.isArray(x)?x:[x]);
- if(['turtle','butterfly','bear','fox','giraffe'].includes(key))out.pop();
- out.push(shadows[key]);out.push([]);return out;
-}
+function stages(key){return [...art[key].steps.map(paths=>({kind:'line',paths})),{kind:'shadow'},{kind:'color'}]}
 function progress(){const n=stages(animal).length;document.getElementById('dots').innerHTML=Array.from({length:n},(_,i)=>'<i class="'+(i<step?'done':i===step?'on':'')+'"></i>').join('')}
 function draw(){
- const all=stages(animal);svg.innerHTML='';
+ const all=stages(animal),current=all[step];svg.innerHTML='';
  const defs=make('defs',{}),grad=make('linearGradient',{id:'paper',x1:'0',y1:'0',x2:'0',y2:'1'});
  grad.appendChild(make('stop',{offset:'0%','stop-color':'#fffefa'}));grad.appendChild(make('stop',{offset:'100%','stop-color':'#fff7ed'}));defs.appendChild(grad);svg.appendChild(defs);
  svg.appendChild(make('rect',{width:600,height:450,rx:22,fill:'url(#paper)'}));
- const ruled=make('g',{stroke:'#eee6d9','stroke-width':'1',opacity:'.38'});for(let y=55;y<450;y+=55)ruled.appendChild(make('path',{d:'M20 '+y+'H580'}));svg.appendChild(ruled);
- const done=make('g',{});all.slice(0,step).forEach(group=>group.forEach(d=>done.appendChild(make('path',{d,class:'guide'}))));svg.appendChild(done);
- if(step<all.length-1){
-  const active=make('g',{});all[step].forEach(d=>active.appendChild(make('path',{d,class:'active-line'})));svg.appendChild(active);
-  requestAnimationFrame(()=>active.querySelectorAll('path').forEach(p=>{try{const l=p.getTotalLength(),s=p.getPointAtLength(0),e=p.getPointAtLength(l);active.appendChild(make('circle',{cx:s.x,cy:s.y,r:7,class:'start-dot'}));active.appendChild(make('circle',{cx:e.x,cy:e.y,r:6,class:'end-dot'}))}catch(_){}}));
- }else{const g=make('g',{});g.innerHTML=art[animal].shape;svg.appendChild(g)}
+ const lineGroups=all.filter(x=>x.kind==='line'),done=make('g',{});
+ lineGroups.slice(0,Math.min(step,lineGroups.length)).forEach(group=>group.paths.forEach(d=>done.appendChild(make('path',{d,class:'guide'}))));
+ if(step>=lineGroups.length)lineGroups.forEach(group=>group.paths.forEach(d=>done.appendChild(make('path',{d,class:'guide'}))));
+ svg.appendChild(done);
+ if(current.kind==='line'){const active=make('g',{});current.paths.forEach(d=>active.appendChild(make('path',{d,class:'active-line'})));svg.appendChild(active)}
+ else if(current.kind==='shadow'){const shade=make('g',{fill:'#59677d',opacity:'.28',stroke:'none'});shades[animal].forEach(d=>shade.appendChild(make('path',{d})));svg.appendChild(shade)}
+ else{const g=make('g',{});g.innerHTML=art[animal].shape;svg.appendChild(g)}
  progress();document.getElementById('next').setAttribute('aria-label',step===all.length-1?'Çizimim bitti':'Bu adımı çizdim');
 }
 function loadVoices(){if(!('speechSynthesis'in window))return;voices=window.speechSynthesis.getVoices().filter(v=>/^tr[-_]/i.test(v.lang)).sort((a,b)=>{const rank=v=>/natural|enhanced|premium|online|neural/i.test(v.name)?1:0;return rank(b)-rank(a)});if(voiceIndex>=voices.length)voiceIndex=0}
 if('speechSynthesis'in window){loadVoices();window.speechSynthesis.onvoiceschanged=loadVoices}
 function speak(t){announcement.textContent=t;if(!('speechSynthesis'in window))return;loadVoices();window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=speechRate;u.pitch=1.02;u.volume=1;if(voices.length)u.voice=voices[voiceIndex];setTimeout(()=>window.speechSynthesis.speak(u),80)}
-function instruction(){const n=stages(animal).length;if(step===n-1)return 'Şimdi çizimini renklendir. Önce ana rengi geniş alanlara boya. Göz, burun ve küçük ayrıntıları en son tamamla. Harika iş çıkardın!';if(step===n-2)return 'Şimdi hayvanının altına yumuşak bir gölge ekle. Kalemini hafif tut. Gövdenin bir kenarını biraz koyulaştırarak ona yuvarlaklık ver.';if(animal==='bird'&&step===5)return 'Gövdesinin altına iki ince ayak çiz. Her ayağın ucuna küçük parmaklar ekle.';return narration[animal][Math.min(step,4)]}
+function instruction(){return proText[animal][step]||'Bu çizimi dikkatlice tamamla.'}
 function sayStep(){speak(instruction())}
 function selectAnimal(key){animal=key;step=0;previewVisible=false;finalArt(preview,animal);show(lesson);draw();sayStep()}
 function cycleVoice(){loadVoices();if(voices.length>1){voiceIndex=(voiceIndex+1)%voices.length;speak('Merhaba! Ben senin çizim arkadaşınım. Haydi başlayalım.')}else if(voices.length===1)speak('Bu cihazda yalnızca bir Türkçe ses var. Başka bir ses için cihazına yeni bir Türkçe konuşma sesi ekleyebilirsin.');else speak('Bu cihazda Türkçe konuşma sesi bulunamadı. Cihaz ayarlarından Türkçe ses ekleyebilirsin.')}
