@@ -5,47 +5,45 @@
 <meta name="theme-color" content="#fff7e8">
 <title>Minik Çizgiler</title>
 <style>
-:root{--bg:#fff7e8;--ink:#34405b;--blue:#4e83ed;--green:#36b879;--card:#fff;--shadow:0 8px 24px #33415c18}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100svh}
-button{font:inherit;touch-action:manipulation;cursor:pointer}button:focus-visible{outline:5px solid #ffbf47;outline-offset:4px}
-header{height:64px;display:flex;align-items:center;justify-content:center}.logo{font-size:clamp(23px,5vw,32px);font-weight:1000;letter-spacing:-1px}.logo span{color:#f08a45}
-main{width:min(100%,1000px);margin:auto;padding:8px 16px 28px}.screen{display:none}.screen.active{display:block}
-.animal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.5vw,22px);margin:12px auto;max-width:1000px}
-.animal{border:0;background:#fff;border-radius:26px;min-height:clamp(145px,25vw,225px);box-shadow:var(--shadow);display:grid;place-items:center;padding:10px;transition:transform .15s,box-shadow .15s}
-.animal:active{transform:scale(.96)}.animal svg{width:100%;height:100%;max-height:190px}
-.animal:nth-child(3n+1){background:#e9f5ff}.animal:nth-child(3n+2){background:#fff0e8}.animal:nth-child(3n){background:#eff9e9}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 12px}
-.round{width:58px;height:58px;border:0;border-radius:50%;background:#fff;box-shadow:var(--shadow);font-size:30px;color:var(--ink);display:grid;place-items:center}
-.dots{display:flex;gap:8px;align-items:center}.dots i{width:11px;height:11px;border-radius:50%;background:#d9dfeb}.dots i.on{background:var(--blue);transform:scale(1.3)}
-.stage{background:#fff;border-radius:28px;box-shadow:var(--shadow);padding:clamp(8px,2vw,18px);position:relative;overflow:hidden}
-#demo{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#fffdf8;border-radius:20px}
-.path{fill:none;stroke:#34405b;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1200;stroke-dashoffset:1200}
-.path.show{animation:trace 1.5s ease forwards}.path.static{stroke-dasharray:none;stroke-dashoffset:0}
-@keyframes trace{to{stroke-dashoffset:0}}
-.actions{display:flex;justify-content:center;align-items:center;gap:18px;padding:16px 0 0}
-.play{width:68px;height:68px;border:0;border-radius:50%;background:#ffcc59;font-size:30px;box-shadow:0 5px 0 #e9ae37}
-.approve{width:clamp(104px,24vw,142px);height:clamp(82px,18vw,112px);border:0;border-radius:28px;background:var(--green);color:#fff;font-size:clamp(42px,10vw,62px);font-weight:1000;box-shadow:0 7px 0 #22945e}
-.approve:active{transform:translateY(4px);box-shadow:0 3px 0 #22945e}
-.done{text-align:center;padding:34px 12px}.stars{font-size:clamp(48px,12vw,90px);animation:bounce .8s infinite alternate}.done button{margin-top:22px}
-@keyframes bounce{to{transform:translateY(-12px) rotate(5deg)}}
-@media(max-width:520px){.animal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}header{height:54px}.animal-grid{gap:10px}.animal{min-height:118px;border-radius:20px;padding:5px}.round{width:50px;height:50px}.stage{border-radius:22px}.actions{padding-top:13px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+:root{--paper:#fffaf1;--ink:#34435c;--blue:#4b82e8;--coral:#f28b62;--green:#39b77b;--shadow:0 10px 30px #33415c18}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(circle at 50% 0,#fff,var(--paper) 70%);color:var(--ink);font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}
+button{font:inherit;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:4px solid #ffbf47;outline-offset:4px}
+header{height:64px;display:flex;align-items:center;justify-content:center}.logo{font-size:clamp(22px,5vw,30px);font-weight:1000;letter-spacing:-1px}.logo span{color:var(--coral)}
+main{width:min(100%,1040px);margin:auto;padding:8px 16px 28px}.screen{display:none}.screen.active{display:block}
+.animal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.2vw,20px);margin:10px auto;max-width:960px}
+.animal{border:2px solid #fff;background:#fff;border-radius:28px;min-height:clamp(150px,23vw,220px);box-shadow:var(--shadow);display:grid;place-items:center;padding:8px;transition:transform .16s}
+.animal:active{transform:scale(.96)}.animal svg{width:100%;height:100%;max-height:190px;filter:drop-shadow(0 4px 2px #34405c12)}
+.animal:nth-child(4n+1){background:#eaf4ff}.animal:nth-child(4n+2){background:#fff0e8}.animal:nth-child(4n+3){background:#f0f8e8}.animal:nth-child(4n){background:#f5efff}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}.round{width:52px;height:52px;flex:0 0 52px;border:0;border-radius:50%;background:#fff;box-shadow:var(--shadow);font-size:27px;color:var(--ink);display:grid;place-items:center}
+.dots{display:flex;gap:6px;align-items:center;justify-content:center;flex:1}.dots i{height:9px;width:9px;border-radius:20px;background:#dfe4ed}.dots i.done{background:#81b3fa}.dots i.on{background:var(--coral);width:22px}
+.tools{display:flex;gap:8px}.stage{position:relative;background:#fff;border:1px solid #f0e8dc;border-radius:28px;box-shadow:var(--shadow);padding:clamp(8px,2vw,16px);overflow:hidden}
+#demo{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:22px;background:#fffdf9}
+.guide{fill:none;stroke:#aab4c2;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.active-line{fill:none;stroke:#ef875e;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1500;stroke-dashoffset:1500;animation:trace 1.15s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes trace{to{stroke-dashoffset:0}}.start-dot{fill:#39b77b;stroke:#fff;stroke-width:4}.end-dot{fill:#ef875e;stroke:#fff;stroke-width:4}
+.preview{position:absolute;right:18px;top:18px;width:72px;height:72px;border:3px solid white;border-radius:20px;background:#fff;box-shadow:0 5px 18px #34405c20;z-index:2;overflow:hidden;padding:0}
+.preview svg{width:100%;height:100%}
+.actions{display:flex;justify-content:center;align-items:center;gap:14px;padding:16px 0 0}.action{width:62px;height:62px;border:0;border-radius:21px;background:#fff;box-shadow:var(--shadow);font-size:28px;color:var(--ink)}
+.approve{width:clamp(112px,24vw,150px);height:clamp(78px,17vw,102px);border:0;border-radius:30px;background:var(--green);color:#fff;font-size:clamp(42px,10vw,58px);font-weight:1000;box-shadow:0 7px 0 #23955f}.approve:active{transform:translateY(4px);box-shadow:0 3px 0 #23955f}
+.done{text-align:center;padding:12px}.done svg{width:min(76vw,430px);height:auto;display:block;margin:10px auto;filter:drop-shadow(0 10px 6px #34405c18)}.stars{font-size:clamp(45px,11vw,76px);letter-spacing:8px;animation:celebrate .8s ease-in-out infinite alternate}
+@keyframes celebrate{to{transform:translateY(-7px) rotate(2deg)}}.finish-actions{display:flex;justify-content:center;gap:16px;margin-top:18px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:650px){.animal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.animal{min-height:clamp(116px,29vw,155px);border-radius:22px;padding:4px}.animal svg{max-height:135px}header{height:56px}.round{width:46px;height:46px;flex-basis:46px}.stage{border-radius:23px}.preview{width:60px;height:60px;right:14px;top:14px}.actions{padding-top:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style></head>
 <body>
 <header><div class="logo">✏️ Minik <span>Çizgiler</span></div></header>
 <main>
 <section id="home" class="screen active"><div class="animal-grid" id="animals"></div></section>
 <section id="lesson" class="screen">
- <div class="topline"><button class="round" id="back" aria-label="Hayvan seçimine dön">‹</button><div class="dots" id="dots"></div><button class="round" id="voice" aria-label="Sesli anlatımı dinle">🔊</button></div>
- <div class="stage"><svg id="demo" viewBox="0 0 600 450" role="img" aria-label="Kâğıtta çizilecek hayvanın adım adım çizim gösterimi"></svg></div>
- <div class="actions"><button class="play" id="replay" aria-label="Çizimi yeniden göster">↻</button><button class="approve" id="next" aria-label="Bu adımı çizdim">✓</button></div>
+ <div class="topline"><button class="round" id="back" aria-label="Hayvan seçimine dön">‹</button><div class="dots" id="dots"></div>
+ <div class="tools"><button class="round" id="voice" aria-label="Türkçe sesi değiştir">🎙️</button><button class="round" id="replay" aria-label="Adımı tekrar dinle">↻</button></div></div>
+ <div class="stage"><button class="preview" id="preview" aria-label="Bitmiş çizimi göster"></button><svg id="demo" viewBox="0 0 600 450" role="img" aria-label="Adım adım çizim gösterimi"></svg></div>
+ <div class="actions"><button class="action" id="slower" aria-label="Ses hızını değiştir">🐢</button><button class="approve" id="next" aria-label="Bu adımı çizdim">✓</button><button class="action" id="repeat" aria-label="Adımı tekrar göster">▶</button></div><div class="sr-only" id="announcement" aria-live="polite"></div>
 </section>
-<section id="finish" class="screen"><div class="done"><div class="stars">🌟⭐🌟</div><div style="font-size:clamp(80px,20vw,150px)">🎨</div><button class="approve" id="again" aria-label="Yeni hayvan seç">↻</button></div></section>
+<section id="finish" class="screen"><div class="done"><div class="stars">⭐ ⭐ ⭐</div><svg id="finished" viewBox="0 0 600 450" role="img" aria-label="Tamamlanan çizim"></svg><div class="finish-actions"><button class="round" id="again" aria-label="Başka hayvan seç">⌂</button><button class="approve" id="retry" aria-label="Aynı hayvanı yeniden çiz">↻</button></div></div></section>
 </main>
-<script>
-(()=>{
-const NS='http://www.w3.org/2000/svg';
-const art={
+<script>const art={
 cat:{emoji:'🐱',shape:'<path d="M160 155 Q125 55 225 112 Q300 75 375 112 Q475 55 440 155 Q490 300 300 345 Q110 300 160 155Z" fill="#f3a85b" stroke="#34405b" stroke-width="9"/><path d="M180 130L155 70 235 112M420 130L445 70 365 112" fill="#f3a85b" stroke="#34405b" stroke-width="9"/><path d="M220 205q25-25 50 0m60 0q25-25 50 0" fill="none" stroke="#34405b" stroke-width="9" stroke-linecap="round"/><path d="M285 245q15-15 30 0q-15 20-30 0" fill="#ef8e9c"/><path d="M300 265q-30 35-55 5m55-5q30 35 55 5" fill="none" stroke="#34405b" stroke-width="7"/><path d="M210 245l-80-15m80 35l-85 15m265-35l80-15m-80 35l85 15" stroke="#34405b" stroke-width="6" stroke-linecap="round"/>',steps:[['M175 150 Q120 70 230 110 Q300 75 370 110 Q480 70 425 150 Q470 300 300 330 Q130 300 175 150Z'],['M175 150L155 65L235 112 M425 150L445 65L365 112'],['M220 205q25-25 50 0m60 0q25-25 50 0 M285 245q15-15 30 0q-15 20-30 0 M300 265q-30 35-55 5m55-5q30 35 55 5'],['M210 245l-80-15m80 35l-85 15m265-35l80-15m-80 35l85 15'],['M205 345q-20 45 25 45h140q45 0 25-45 M395 370q90 20 70-65']] ,say:['Büyük bir yuvarlak kafa çiz.','İki sivri kulak ekle.','Gözleri ve burnunu çiz.','Bıyıklarını ekle.','Gövdesini ve kuyruğunu çiz.']},
 dog:{emoji:'🐶',shape:'<path d="M165 150Q125 80 205 105L245 140Q300 105 355 140L395 105Q475 80 435 190Q470 315 300 340Q130 315 165 150Z" fill="#d99a62" stroke="#34405b" stroke-width="9"/><path d="M180 145Q110 150 155 265Q210 290 225 190M420 145Q490 150 445 265Q390 290 375 190" fill="#b9784b" stroke="#34405b" stroke-width="9"/><circle cx="235" cy="205" r="10" fill="#34405b"/><circle cx="365" cy="205" r="10" fill="#34405b"/><ellipse cx="300" cy="245" rx="28" ry="20" fill="#34405b"/><path d="M300 265q-35 40-65 0m65 0q35 40 65 0" fill="none" stroke="#34405b" stroke-width="8"/>',steps:[['M165 150Q125 80 205 105L245 140Q300 105 355 140L395 105Q475 80 435 190Q470 315 300 340Q130 315 165 150Z'],['M180 145Q110 150 155 265Q210 290 225 190 M420 145Q490 150 445 265Q390 290 375 190'],['M235 205q0-10 0 0m130 0q0-10 0 0 M272 245q28-30 56 0q-28 35-56 0'],['M300 265q-35 40-65 0m65 0q35 40 65 0'],['M205 345l-10 35h70l-5-35m150 0l10 35h-70l5-35 M405 325q90 15 65-65']] ,say:['Yuvarlak bir kafa çiz.','İki uzun kulak ekle.','Gözlerini ve burnunu çiz.','Gülen bir ağız ekle.','Patilerini ve kuyruğunu çiz.']},
 fish:{emoji:'🐟',shape:'<path d="M120 225Q210 75 430 225Q210 375 120 225Z" fill="#65c6ec" stroke="#34405b" stroke-width="9"/><path d="M420 225L525 135L525 315Z" fill="#f5a45c" stroke="#34405b" stroke-width="9"/><path d="M265 115Q310 30 365 125M265 335Q310 420 365 325" fill="#f5a45c" stroke="#34405b" stroke-width="9"/><circle cx="195" cy="205" r="15" fill="#34405b"/><path d="M125 245q20 15 40 0" stroke="#34405b" stroke-width="7" fill="none"/>',steps:[['M120 225Q210 75 430 225Q210 375 120 225Z'],['M420 225L525 135L525 315Z'],['M265 115Q310 30 365 125 M265 335Q310 420 365 325'],['M195 205q15-20 30 0q-15 20-30 0 M125 245q20 15 40 0'],['M260 160q20 20 0 40m55-55q20 20 0 40m55-20q20 20 0 40 M265 270q20 20 0 40']] ,say:['Büyük bir balık gövdesi çiz.','Üçgen kuyruğunu ekle.','Üst ve alt yüzgeçlerini çiz.','Gözünü ve ağzını ekle.','Pullarını çiz, balığını süsle.']},
@@ -63,53 +61,79 @@ elephant:{emoji:'🐘',shape:'<path d="M135 220Q135 100 300 105Q465 100 465 220L
  fox:{emoji:'🦊',shape:'<path d="M150 165L115 45L245 115Q300 85 355 115L485 45L450 165Q500 300 300 365Q100 300 150 165Z" fill="#e98b45" stroke="#34405b" stroke-width="9"/><path d="M150 165L115 45L245 115M450 165L485 45L355 115" fill="#e98b45" stroke="#34405b" stroke-width="9"/><path d="M210 260q90 70 180 0q-20 100-90 105q-70-5-90-105Z" fill="#fff1d9" stroke="#34405b" stroke-width="7"/><circle cx="240" cy="215" r="10" fill="#34405b"/><circle cx="360" cy="215" r="10" fill="#34405b"/><path d="M285 270q15-15 30 0q-15 20-30 0" fill="#34405b"/>',steps:[['M150 165L115 45L245 115Q300 85 355 115L485 45L450 165Q500 300 300 365Q100 300 150 165Z'],['M150 165L115 45L245 115m205 50L485 45L355 115'],['M210 260q90 70 180 0q-20 100-90 105q-70-5-90-105Z'],['M240 215q0-10 0 0m120 0q0-10 0 0 M285 270q15-15 30 0q-15 20-30 0'],['M190 180l45 20m175-20l-45 20m-65 130q-45-10-65-45m130 45q45-10 65-45'],['M150 165L115 45L245 115Q300 85 355 115L485 45L450 165Q500 300 300 365Q100 300 150 165Z']],say:['Tilkinin yüzü için aşağı doğru daralan büyük bir kafa şekli çiz.','Üstüne iki uzun, sivri kulak ekle. Kulakların uçlarını belirgin yap.','Yüzün altına açık renkli, kabarık yanak ve ağız bölgesini çiz.','Gözlerini ve küçük üçgen burnunu ekle.','Yanaklara ince tüy çizgileri ekle. Kulak diplerine ve yüzün kenarlarına hafif gölge koy.','Tilkinin yüzünü turuncu boya. Ağız çevresini ve kulak içlerini açık bırak; kulak uçlarını ve burun çevresini koyulaştır.']},
  giraffe:{emoji:'🦒',shape:'<path d="M220 120Q220 65 260 65H340Q380 65 380 120L365 210Q430 240 425 350H175Q170 240 235 210Z" fill="#f1c45d" stroke="#34405b" stroke-width="9"/><path d="M250 65V20m100 45V20m-100 0l-20-15m120 15l20-15" stroke="#34405b" stroke-width="9" fill="none"/><circle cx="270" cy="150" r="9" fill="#34405b"/><circle cx="330" cy="150" r="9" fill="#34405b"/><path d="M280 180q20 15 40 0" stroke="#34405b" stroke-width="7" fill="none"/>',steps:[['M220 120Q220 65 260 65H340Q380 65 380 120L365 210Q430 240 425 350H175Q170 240 235 210Z'],['M250 65V20m100 45V20m-100 0l-20-15m120 15l20-15'],['M235 210q-65 30-60 140m190-140q65 30 60 140'],['M270 150q0-10 0 0m60 0q0-10 0 0 M280 180q20 15 40 0'],['M250 235l35 20-15 35-35-15Zm95 0l35 20-15 35-35-15Zm-75 75l35 15-15 30-35-10Z'],['M220 120Q220 65 260 65H340Q380 65 380 120L365 210Q430 240 425 350H175Q170 240 235 210Z']],say:['Zürafanın uzun boynunu ve küçük kafasını tek bir taslakla çiz. Boyun uzun ve ince olsun.','Başının üstüne iki kısa boynuz ve küçük kulaklar ekle.','Boynunun altından gövdesini ve dört uzun bacağını çiz.','İki gözü ve küçük gülümsemesini ekle.','Boynuna ve gövdesine düzensiz benekler çiz. Beneklerin alt kenarlarına hafif gölge ekle.','Zürafayı sarı boya; beneklerini turuncu-kahverengi yap. Boynun bir yanını ve ayakların altını biraz koyulaştır.']}
  });
- // Mevcut hayvanlarda da profesyonel doku/gölge ve renklendirme aşaması ekle.
- for (const key of ['cat','dog','fish','rabbit','lion','elephant']) {
-   const a=art[key];
-   a.steps.push(['M180 315q120 55 240 0','M205 330q95 30 190 0']);
-   a.say[4] = a.say[4] + ' Şimdi şeklin dış kenarına yakın kısa, yumuşak çizgilerle hacim ver.';
-   a.say[5] = 'Şimdi hayvanını boya. Önce ana rengi geniş alanlara uygula; karın, burun ve göz çevresini daha açık bırak. Bir kenara hafif koyu renk ekleyerek gölge oluştur. Boyayı yavaşça ve taşırmadan yap.';
- }
 
-let animal='cat',step=0;
-const home=document.getElementById('home'),lesson=document.getElementById('lesson'),finish=document.getElementById('finish'),svg=document.getElementById('demo');
-function show(which){[home,lesson,finish].forEach(x=>x.classList.remove('active'));which.classList.add('active')}
+let animal='cat',step=0,voiceIndex=0,voices=[],speechRate=.88,previewVisible=false;
+const NS='http://www.w3.org/2000/svg';
+const home=document.getElementById('home'),lesson=document.getElementById('lesson'),finish=document.getElementById('finish');
+const svg=document.getElementById('demo'),preview=document.getElementById('preview'),announcement=document.getElementById('announcement');
+const names={cat:'Kedi',dog:'Köpek',fish:'Balık',rabbit:'Tavşan',lion:'Aslan',elephant:'Fil',bird:'Kuş',turtle:'Kaplumbağa',butterfly:'Kelebek',bear:'Ayı',fox:'Tilki',giraffe:'Zürafa'};
+const narration={
+cat:['Büyükçe, yuvarlak bir kafa çiz.','Başının üstüne iki sivri kulak ekle.','İki göz, küçük bir burun ve gülen ağız çiz.','Burnunun iki yanına ince bıyık çizgileri ekle.','Boynunun altından gövdesini ve kıvrılan kuyruğunu tamamla.'],
+dog:['Önce büyük, yumuşak köşeli bir kafa şekli çiz.','İki yana sarkan uzun kulaklarını ekle.','Gözlerini ve büyük burnunu yerleştir.','Burnunun altına gülümseyen ağzını çiz.','Gövdesini, dört patisini ve kuyruğunu tamamla.'],
+fish:['Yatay duran büyük bir yumurta şekli çiz. Bu balığın gövdesi olacak.','Gövdenin arkasına büyük üçgen kuyruğunu ekle.','Üst ve alt yüzgeçlerini çiz.','Bir göz ve küçük bir ağız ekle.','Gövdesine birkaç kavisli pul çizgisi ekle.'],
+rabbit:['Yuvarlak bir kafa ve tombul gövde çiz.','Başının üstüne iki uzun kulak ekle.','İki göz ve küçük bir burun yerleştir.','Burnunun altına gülümseyen ağzını çiz.','Yan tarafa küçük yuvarlak kuyruğunu ekle.'],
+lion:['Önce geniş, yuvarlak ve dalgalı bir yele çiz.','Yelenin ortasına yuvarlak yüzünü ekle.','İki göz ve küçük bir burun çiz.','Burnunun altına gülümseyen ağız ekle.','Yelesinin kenarına kısa tüy çizgileri koy.'],
+elephant:['Büyük, yuvarlak bir kafa ve gövde şekli çiz.','İki yana açılan kocaman kulaklarını ekle.','Ortadan aşağı kıvrılan uzun hortumunu çiz.','İki küçük göz ekle.','Dört kısa bacağını ve kuyruğunu tamamla.'],
+bird:['Büyükçe yatay bir yumurta şekli çiz.','Sağ üst tarafa küçük yuvarlak bir kafa ekle.','Yüzünün önüne sivri gagasını çiz.','Gövdesinin üzerine yaprak gibi bir kanat ekle.','Gözünü, tüylerini ve iki ince ayağını tamamla.'],
+turtle:['Kaplumbağanın kabuğu için büyük, yatay bir kubbe çiz.','Kabuğun sağ tarafına küçük bir kafa ekle.','Kabuğun altına dört kısa bacak çiz.','Kafasına küçük bir göz ve gülümseyen ağız ekle.','Kabuğun üzerine altıgenlere benzeyen parçalar çiz.'],
+butterfly:['Kelebeğin ortasına ince, uzun bir gövde çiz.','Gövdenin üstüne küçük bir baş ekle.','İki yana büyük ve küçük kanatlarını çiz.','Başından yukarı doğru iki kıvrımlı anten çiz.','Kanatların içine iki tarafta benzer desenler ekle.'],
+bear:['Ayıcığın kafası için büyük, yuvarlak bir şekil çiz.','Başının üstüne iki küçük yuvarlak kulak ekle.','Yüzünün ortasına oval bir burun bölgesi çiz.','İki gözünü ve küçük burnunu yerleştir.','Kulak içlerini, yanaklarını ve ağız çizgilerini tamamla.'],
+fox:['Tilkinin yüzü için aşağı doğru daralan bir kafa şekli çiz.','Üstüne iki uzun, sivri kulak ekle.','Yüzün altına açık renkli yanak ve ağız bölgesini çiz.','Gözlerini ve küçük üçgen burnunu ekle.','Yanaklara ince tüy çizgileri ekle.'],
+giraffe:['Zürafanın uzun boynunu ve küçük kafasını tek taslakla çiz.','Başının üstüne iki kısa boynuz ve küçük kulak ekle.','Boynunun altından gövdesini ve dört uzun bacağını çiz.','İki gözünü ve küçük gülümsemesini ekle.','Boynuna ve gövdesine düzensiz benekler çiz.']
+};
+const shadows={
+cat:['M175 365q125 28 250 0','M205 320q30 15 60 4'],
+dog:['M150 365q150 28 300 0','M185 320q35 14 65 4'],
+fish:['M150 365q150 20 300 0','M230 300q45 22 90 0'],
+rabbit:['M165 370q135 24 270 0','M205 340q40 15 80 0'],
+lion:['M125 375q175 25 350 0','M190 325q45 18 85 0'],
+elephant:['M135 370q165 28 330 0','M190 320q40 16 80 0'],
+bird:['M165 365q120 24 240 0','M210 315q45 18 90 0'],
+turtle:['M150 365q150 24 300 0','M190 310q45 18 90 0'],
+butterfly:['M200 390q100 18 200 0','M235 330q35 18 70 0'],
+bear:['M155 375q145 25 290 0','M205 325q45 18 90 0'],
+fox:['M150 370q150 25 300 0','M205 320q45 18 90 0'],
+giraffe:['M165 370q135 22 270 0','M215 315q40 16 80 0']
+};
+function show(s){[home,lesson,finish].forEach(x=>x.classList.remove('active'));s.classList.add('active')}
 function make(tag,attrs){const e=document.createElementNS(NS,tag);Object.entries(attrs||{}).forEach(([k,v])=>e.setAttribute(k,v));return e}
-function draw(animated=true){
- const a=art[animal];svg.innerHTML='';
- const defs=make('defs',{});
- const grad=make('linearGradient',{id:'paperGlow',x1:'0',y1:'0',x2:'1',y2:'1'});grad.appendChild(make('stop',{offset:'0%','stop-color':'#fffdf8'}));grad.appendChild(make('stop',{offset:'100%','stop-color':'#fff4e6'}));defs.appendChild(grad);
- const filter=make('filter',{id:'softShadow',x:'-30%',y:'-30%',width:'160%',height:'160%'});filter.innerHTML='<feGaussianBlur stdDeviation="7"/>';defs.appendChild(filter);svg.appendChild(defs);
- svg.appendChild(make('rect',{width:600,height:450,rx:22,fill:'url(#paperGlow)'}));
- // Soluk hedef şekil, çocuğa bitmiş resmi gösterir; adım çizgileri bunun üstüne eklenir.
- const shadow=make('g',{opacity:'.10',transform:'translate(0 8)',filter:'url(#softShadow)'});const shadowShape=make('g');shadowShape.innerHTML=a.shape;shadow.appendChild(shadowShape);svg.appendChild(shadow);
- const guide=make('g',{opacity:step>=5?'.48':'.16'});const full=make('g');full.innerHTML=a.shape;guide.appendChild(full);svg.appendChild(guide);
- a.steps.slice(0,step+1).forEach((group,gi)=>group.forEach(d=>{const p=make('path',{d,class:animated&&gi===step?'path show':'path static'});if(gi===step&&step===4){p.setAttribute('stroke','#a66d43');p.setAttribute('stroke-width','5');p.setAttribute('stroke-dasharray','7 9')}svg.appendChild(p)}));
+function addShape(target,key){const g=make('g',{});g.innerHTML=art[key].shape;target.appendChild(g)}
+function finalArt(target,key){target.innerHTML='';target.appendChild(make('rect',{width:600,height:450,rx:24,fill:'#fffaf1'}));addShape(target,key)}
+function stages(key){
+ const a=art[key],out=a.steps.map(x=>Array.isArray(x)?x:[x]);
+ if(['bird','turtle','butterfly','bear','fox','giraffe'].includes(key))out.pop();
+ out.push(shadows[key]);out.push([]);return out;
 }
-let turkishVoice=null;
-function chooseTurkishVoice(){
- if(!('speechSynthesis'in window))return;
- const voices=window.speechSynthesis.getVoices();
- turkishVoice=voices.find(v=>/^tr[-_]/i.test(v.lang)&&/natural|online|premium/i.test(v.name))
-   ||voices.find(v=>/^tr[-_]/i.test(v.lang))||null;
+function progress(){const n=stages(animal).length;document.getElementById('dots').innerHTML=Array.from({length:n},(_,i)=>'<i class="'+(i<step?'done':i===step?'on':'')+'"></i>').join('')}
+function draw(){
+ const all=stages(animal);svg.innerHTML='';
+ const defs=make('defs',{}),grad=make('linearGradient',{id:'paper',x1:'0',y1:'0',x2:'0',y2:'1'});
+ grad.appendChild(make('stop',{offset:'0%','stop-color':'#fffefa'}));grad.appendChild(make('stop',{offset:'100%','stop-color':'#fff7ed'}));defs.appendChild(grad);svg.appendChild(defs);
+ svg.appendChild(make('rect',{width:600,height:450,rx:22,fill:'url(#paper)'}));
+ const ruled=make('g',{stroke:'#eee6d9','stroke-width':'1',opacity:'.38'});for(let y=55;y<450;y+=55)ruled.appendChild(make('path',{d:'M20 '+y+'H580'}));svg.appendChild(ruled);
+ const done=make('g',{});all.slice(0,step).forEach(group=>group.forEach(d=>done.appendChild(make('path',{d,class:'guide'}))));svg.appendChild(done);
+ if(step<all.length-1){
+  const active=make('g',{});all[step].forEach(d=>active.appendChild(make('path',{d,class:'active-line'})));svg.appendChild(active);
+  requestAnimationFrame(()=>active.querySelectorAll('path').forEach(p=>{try{const l=p.getTotalLength(),s=p.getPointAtLength(0),e=p.getPointAtLength(l);active.appendChild(make('circle',{cx:s.x,cy:s.y,r:7,class:'start-dot'}));active.appendChild(make('circle',{cx:e.x,cy:e.y,r:6,class:'end-dot'}))}catch(_){}}));
+ }else{const g=make('g',{});g.innerHTML=art[animal].shape;svg.appendChild(g)}
+ progress();document.getElementById('next').setAttribute('aria-label',step===all.length-1?'Çizimim bitti':'Bu adımı çizdim');
 }
-if('speechSynthesis'in window){chooseTurkishVoice();window.speechSynthesis.onvoiceschanged=chooseTurkishVoice}
-function speak(){
- if(!('speechSynthesis'in window))return;
- chooseTurkishVoice();
- const msg=new SpeechSynthesisUtterance(art[animal].say[step]);
- msg.lang='tr-TR';msg.rate=.88;msg.pitch=1.02;msg.volume=1;
- if(turkishVoice)msg.voice=turkishVoice;
- window.speechSynthesis.cancel();
- // Kısa duraklama, yönergenin anlaşılmasını kolaylaştırır.
- window.setTimeout(()=>window.speechSynthesis.speak(msg),120);
-}
-function update(){const a=art[animal];document.getElementById('dots').innerHTML=a.steps.map((_,i)=>'<i class="'+(i<=step?'on':'')+'"></i>').join('');draw(true);speak()}
+function loadVoices(){if(!('speechSynthesis'in window))return;voices=window.speechSynthesis.getVoices().filter(v=>/^tr[-_]/i.test(v.lang));if(voiceIndex>=voices.length)voiceIndex=0}
+if('speechSynthesis'in window){loadVoices();window.speechSynthesis.onvoiceschanged=loadVoices}
+function speak(t){announcement.textContent=t;if(!('speechSynthesis'in window))return;loadVoices();window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=speechRate;u.pitch=1.02;u.volume=1;if(voices.length)u.voice=voices[voiceIndex];setTimeout(()=>window.speechSynthesis.speak(u),80)}
+function instruction(){const n=stages(animal).length;if(step===n-1)return 'Şimdi çizimini renklendir. Önce ana rengi geniş alanlara boya. Göz, burun ve küçük ayrıntıları en son tamamla. Harika iş çıkardın!';if(step===n-2)return 'Şimdi hayvanının altına yumuşak bir gölge ekle. Kalemini hafif tut. Gövdenin bir kenarını biraz koyulaştırarak ona yuvarlaklık ver.';return narration[animal][Math.min(step,4)]}
+function sayStep(){speak(instruction())}
+function selectAnimal(key){animal=key;step=0;previewVisible=false;finalArt(preview,animal);show(lesson);draw();sayStep()}
+function cycleVoice(){loadVoices();if(voices.length>1){voiceIndex=(voiceIndex+1)%voices.length;speak('Merhaba! Ben senin çizim arkadaşınım. Haydi başlayalım.')}else if(voices.length===1)speak('Bu cihazda yalnızca bir Türkçe ses var. Başka bir ses için cihazına yeni bir Türkçe konuşma sesi ekleyebilirsin.');else speak('Bu cihazda Türkçe konuşma sesi bulunamadı. Cihaz ayarlarından Türkçe ses ekleyebilirsin.')}
 const grid=document.getElementById('animals');
-Object.entries(art).forEach(([key,a])=>{const b=document.createElement('button');b.className='animal';b.setAttribute('aria-label',a.emoji+' hayvanını seç');const v=make('svg',{viewBox:'0 0 600 450',role:'img'});const g=make('g',{});g.innerHTML=a.shape;v.appendChild(g);b.appendChild(v);b.onclick=()=>{animal=key;step=0;show(lesson);update()};grid.appendChild(b)});
+Object.entries(art).forEach(([key,a])=>{const b=document.createElement('button');b.className='animal';b.setAttribute('aria-label',names[key]+' çizimini seç');const v=make('svg',{viewBox:'0 0 600 450','aria-hidden':'true'});addShape(v,key);b.appendChild(v);b.onclick=()=>selectAnimal(key);grid.appendChild(b)});
 document.getElementById('back').onclick=()=>{window.speechSynthesis?.cancel();show(home)};
-document.getElementById('voice').onclick=speak;document.getElementById('replay').onclick=()=>{draw(true);speak()};
-document.getElementById('next').onclick=()=>{if(step<art[animal].steps.length-1){step++;update()}else{window.speechSynthesis?.cancel();show(finish)}};
-document.getElementById('again').onclick=()=>show(home);
-})();
+document.getElementById('voice').onclick=cycleVoice;
+document.getElementById('replay').onclick=sayStep;
+document.getElementById('repeat').onclick=()=>{draw();sayStep()};
+document.getElementById('slower').onclick=()=>{speechRate=speechRate===.88?.72:.88;document.getElementById('slower').textContent=speechRate===.72?'🐌':'🐢';sayStep()};
+preview.onclick=()=>{previewVisible=!previewVisible;preview.style.transform=previewVisible?'scale(1.12)':'scale(1)';preview.style.outline=previewVisible?'4px solid #f28b62':'none';speak(previewVisible?'İşte çizeceğimiz hayvanın tamamlanmış hali.':'Şimdi kaldığımız adıma dönelim.')};
+document.getElementById('next').onclick=()=>{if(step<stages(animal).length-1){step++;draw();sayStep()}else{window.speechSynthesis?.cancel();finalArt(document.getElementById('finished'),animal);show(finish)}};
+document.getElementById('again').onclick=()=>{window.speechSynthesis?.cancel();show(home)};
+document.getElementById('retry').onclick=()=>selectAnimal(animal);
 </script></body></html>
