@@ -226,7 +226,7 @@ function show(s){[home,lesson,finish].forEach(x=>x.classList.remove('active'));s
 function make(tag,attrs){const e=document.createElementNS(NS,tag);Object.entries(attrs||{}).forEach(([k,v])=>e.setAttribute(k,v));return e}
 function addShape(target,key){const g=make('g',{});g.innerHTML=art[key].shape;target.appendChild(g)}
 function appendShade(target,key,defs){
- const clipId='silhouette-'+key;
+ const clipId='silhouette-'+(target.id||'svg')+'-'+key;
  const clip=make('clipPath',{id:clipId,clipPathUnits:'userSpaceOnUse'});
  const closed=art[key].steps.flat().filter(d=>/[zZ]\\s*$/.test(d.trim()));
  closed.forEach(d=>clip.appendChild(make('path',{d,fill:'#fff',stroke:'none'})));
