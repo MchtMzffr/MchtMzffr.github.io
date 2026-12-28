@@ -267,7 +267,12 @@ function validateLessonData(){
   if(!Array.isArray(proText[key])||proText[key].length!==7)throw new Error('Narration invariant failed: '+key+' must have 7 stages');
   if(!Array.isArray(shades[key])||!shades[key].length)throw new Error('Shadow invariant failed: '+key);
   if(stages(key).length!==7)throw new Error('Stage invariant failed: '+key);
- }
+  const sourcePaths=art[key].steps.flat();
+  if(sourcePaths.some(d=>!art[key].shape.includes('d="'+d+'"')))throw new Error('Final artwork mismatch: '+key);
+  for(const slot of Object.keys(partFills[key]||{})){
+   const [si,pi]=slot.split(':').map(Number);
+   if(!art[key].steps[si]?.[pi])throw new Error('Color mapping mismatch: '+key+' '+slot);
+  }
  return true;
 }
 validateLessonData();
