@@ -273,6 +273,7 @@ function validateLessonData(){
    const [si,pi]=slot.split(':').map(Number);
    if(!art[key].steps[si]?.[pi])throw new Error('Color mapping mismatch: '+key+' '+slot);
   }
+ }
  return true;
 }
 validateLessonData();
