@@ -167,7 +167,7 @@ bear:['Ayıcığın dış hattını çiz.','İki yuvarlak kulağı ekle.','Kısa
 fox:['Tilkinin başını ve sivri kulaklarını çiz.','Yüzünün açık renkli alt bölümünü ekle.','Gövdeye inen yan çizgileri tamamla.','Gözleri ve küçük burnu yerleştir.','Kulak ve yanak tüylerini ekle.','Çene altına gölge ver.','Gövdeyi turuncu, yüz altını krem boya.'],
 giraffe:['Uzun boyun ve gövde dış hattını çiz.','Boynuzları ve kulakları ekle.','Dört uzun bacağı tamamla.','Gözleri ve ağzı çiz.','Boyun ve gövde beneklerini ekle.','Boynun yanına ve karın altına gölge ver.','Ana rengi sarı boya; benekleri kahverengi bırak.']
 };
-for(const [key,[color,steps]] of Object.entries(pro)){art[key].steps=steps;art[key].shape=steps.flat().map(d=>'<path d="'+d+'" fill="'+(d.trim().endsWith('Z')?color:'none')+'" stroke="#34435c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>').join('')}
+for(const [key,[color,steps]] of Object.entries(pro)){art[key].steps=steps;art[key].shape=steps.flat().map(d=>'<path d="'+d+'" fill="'+(d.includes('Z')?color:'none')+'" stroke="#34435c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>').join('')}
 
 let animal='cat',step=0,voiceIndex=0,voices=[],speechRate=.88,previewVisible=false;
 const NS='http://www.w3.org/2000/svg';
@@ -205,7 +205,7 @@ giraffe:['M165 370q135 22 270 0','M215 315q40 16 80 0']
 function show(s){[home,lesson,finish].forEach(x=>x.classList.remove('active'));s.classList.add('active')}
 function make(tag,attrs){const e=document.createElementNS(NS,tag);Object.entries(attrs||{}).forEach(([k,v])=>e.setAttribute(k,v));return e}
 function addShape(target,key){const g=make('g',{});g.innerHTML=art[key].shape;target.appendChild(g)}
-function finalArt(target,key){target.innerHTML='';target.appendChild(make('rect',{width:600,height:450,rx:24,fill:'#fffaf1'}));addShape(target,key)}
+function finalArt(target,key){target.innerHTML='';target.appendChild(make('rect',{width:600,height:450,rx:24,fill:'#fffaf1'}));addShape(target,key);const shade=make('g',{fill:'#59677d',opacity:'.28',stroke:'none'});shades[key].forEach(d=>shade.appendChild(make('path',{d})));target.appendChild(shade)}
 function stages(key){return [...art[key].steps.map(paths=>({kind:'line',paths})),{kind:'shadow'},{kind:'color'}]}
 function progress(){const n=stages(animal).length;document.getElementById('dots').innerHTML=Array.from({length:n},(_,i)=>'<i class="'+(i<step?'done':i===step?'on':'')+'"></i>').join('')}
 function draw(){
@@ -219,7 +219,7 @@ function draw(){
  svg.appendChild(done);
  if(current.kind==='line'){const active=make('g',{});current.paths.forEach(d=>active.appendChild(make('path',{d,class:'active-line'})));svg.appendChild(active)}
  else if(current.kind==='shadow'){const shade=make('g',{fill:'#59677d',opacity:'.28',stroke:'none'});shades[animal].forEach(d=>shade.appendChild(make('path',{d})));svg.appendChild(shade)}
- else{const g=make('g',{});g.innerHTML=art[animal].shape;svg.appendChild(g)}
+ else{const g=make('g',{});g.innerHTML=art[animal].shape;svg.appendChild(g);const shade=make('g',{fill:'#59677d',opacity:'.28',stroke:'none'});shades[animal].forEach(d=>shade.appendChild(make('path',{d})));svg.appendChild(shade)}
  progress();document.getElementById('next').setAttribute('aria-label',step===all.length-1?'Çizimim bitti':'Bu adımı çizdim');
 }
 function loadVoices(){if(!('speechSynthesis'in window))return;voices=window.speechSynthesis.getVoices().filter(v=>/^tr[-_]/i.test(v.lang)).sort((a,b)=>{const rank=v=>/natural|enhanced|premium|online|neural/i.test(v.name)?1:0;return rank(b)-rank(a)});if(voiceIndex>=voices.length)voiceIndex=0}
