@@ -1,9 +1,11 @@
 # Minik Çizgiler
 
-4–6 yaş çocuklarının kendi kâğıtlarına çizebilmesi için Türkçe, adım adım çizim rehberi.
+4–6 yaş çocuklarının kendi kâğıtlarına çizebilmesi için Türkçe, adım adım çizim atölyesi.
 
 ## Hayvan çizim akışı
-12 hayvan: kedi, köpek, balık, tavşan, aslan, fil, kuş, kaplumbağa, kelebek, ayı, tilki ve zürafa.
+20 hayvan: kedi, köpek, balık, tavşan, aslan, fil, kuş, kaplumbağa, kelebek, ayı, tilki, zürafa, at, baykuş, penguen, balina, ahtapot, kurbağa, salyangoz ve maymun.
+
+Hayvan koleksiyonu arama alanı ve yaşam alanı filtreleriyle gezilebilir. Her kartta hayvanın adı ve kategorisi görünür. Çizim ekranında adım başlığı ve çocuklara yönelik kısa yönerge sürekli görünür; Türkçe sesli anlatım, tekrar ve hız kontrolleri kullanılabilir.
 
 Her hayvan aynı yedi aşamayı izler:
 1. Ana gövde formu
@@ -17,10 +19,10 @@ Her hayvan aynı yedi aşamayı izler:
 Çizim aşamalarında kullanılan vektör yolları bitmiş çizimin de kaynağıdır. Böylece final görselindeki konturlar, önceki adımlarda öğretilen konturlardan türetilir; ayrı bir ikinci çizim kopyası kullanılmaz.
 
 ## Çalıştırma
-GitHub Pages: `/minik-cizgiler/`. Harici JavaScript bağımlılığı veya derleme adımı yoktur.
+GitHub Pages: `/minik-cizgiler/`. Harici JavaScript bağımlılığı veya derleme adımı yoktur. Çizimler SVG yollarıyla oluşturulur; ayrıca bir oyun/çizim motoru gerekmez. Uygulama PWA olarak çevrimdışı açılabilir.
 
 ## Doğrulama ve sınırlar
-- Her hayvanın 7 aşamalı akışı kod simülasyonuyla kontrol edilir.
+- Her hayvan 5 çizim, 1 gölgelendirme ve 1 renklendirme adımından oluşur.
 - Her hayvanın son görselindeki SVG yol sayısı, öğretilen adımlardaki yol sayısıyla eşleşir.
 - Gölge aşaması ile renk aşaması ayrı adımlardır; bitmiş görselde gölge korunur.
 - Bu otomatik kontroller anatomik doğruluğu veya çocukların kâğıt üzerindeki çizim başarısını kanıtlamaz. Bunlar için çizim uzmanı incelemesi ve 4–6 yaş çocuklarla gözlemli kullanılabilirlik testi gerekir.

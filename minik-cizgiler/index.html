@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff7e8">
-<meta name="description" content="4–6 yaş çocukları için Türkçe, adım adım hayvan çizim rehberi.">
+<meta name="description" content="4–6 yaş çocukları için 20 hayvanlı, Türkçe ve adım adım çizim atölyesi.">
 <meta name="application-name" content="Minik Çizgiler">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -13,10 +13,12 @@
 <link rel="apple-touch-icon" href="./icon.svg">
 <title>Minik Çizgiler</title>
 <style>
-:root{--paper:#fffaf1;--ink:#34435c;--blue:#4b82e8;--coral:#f28b62;--green:#39b77b;--shadow:0 10px 30px #33415c18}
-*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(circle at 50% 0,#fff,var(--paper) 70%);color:var(--ink);font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}
+:root{--paper:#fffaf1;--ink:#34435c;--blue:#4b82e8;--coral:#f28b62;--green:#39b77b;--muted:#758198;--shadow:0 12px 32px #33415c14}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% -15%,#fff 0,#fffaf1 62%,#f8f4ec 100%);color:var(--ink);font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}
 button{font:inherit;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:4px solid #ffbf47;outline-offset:4px}
-header{height:64px;display:flex;align-items:center;justify-content:center}
+header{width:min(100%,1160px);min-height:76px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;justify-content:space-between}
+.brand-side{display:flex;align-items:center;gap:11px}.brand-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:15px;background:#fff;box-shadow:var(--shadow);font-size:23px}
+.header-note{font-size:11px;letter-spacing:1.2px;font-weight:900;color:#818aa0;background:#fff;border:1px solid #f0ebdf;border-radius:999px;padding:9px 13px}
 .install-area{max-width:960px;margin:14px auto 18px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
 .install-btn{border:0;border-radius:18px;padding:13px 20px;background:#4b82e8;color:#fff;font-weight:900;font-size:16px;box-shadow:0 5px 0 #3266bd}
 .install-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #3266bd}
@@ -25,11 +27,21 @@ header{height:64px;display:flex;align-items:center;justify-content:center}
 .install-note.open{display:block}
 .install-note ol{margin:8px 0 0;padding-left:22px}
 body.lesson-open .install-area,body.lesson-open .install-note{display:none}
-.logo{font-size:clamp(22px,5vw,30px);font-weight:1000;letter-spacing:-1px}.logo span{color:var(--coral)}
-main{width:min(100%,1040px);margin:auto;padding:8px 16px 28px}.screen{display:none}.screen.active{display:block}
-.animal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.2vw,20px);margin:10px auto;max-width:960px}
-.animal{border:2px solid #fff;background:#fff;border-radius:28px;min-height:clamp(150px,23vw,220px);box-shadow:var(--shadow);display:grid;place-items:center;padding:8px;transition:transform .16s}
-.animal:active{transform:scale(.96)}.animal svg{width:100%;height:100%;max-height:190px;filter:drop-shadow(0 4px 2px #34405c12)}
+.logo{font-size:clamp(21px,4vw,27px);font-weight:1000;letter-spacing:-1px}.logo span{color:var(--coral)}
+main{width:min(100%,1160px);margin:auto;padding:4px 22px 44px}.screen{display:none}.screen.active{display:block}
+.welcome{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:190px;margin:4px 0 22px;padding:clamp(24px,4vw,42px);overflow:hidden;border:1px solid #fff;border-radius:34px;background:linear-gradient(120deg,#eaf5ff 0%,#f4f0ff 53%,#fff0e7 100%);box-shadow:0 14px 36px #485b7810}
+.welcome:after{content:"";position:absolute;width:280px;height:280px;right:10%;top:-175px;border:1px solid #fff9;border-radius:50%;box-shadow:0 0 0 24px #fff3,0 0 0 49px #fff2;pointer-events:none}
+.welcome-copy{position:relative;z-index:1;max-width:700px}.eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;color:#607797;font-size:11px;font-weight:950;letter-spacing:1.45px}.eyebrow:before{content:"";width:22px;height:3px;border-radius:3px;background:var(--coral)}
+.welcome h1{margin:0;font-size:clamp(27px,4.2vw,43px);line-height:1.08;letter-spacing:-1.5px}.welcome p{max-width:610px;margin:11px 0 0;color:#63718a;font-size:clamp(14px,1.8vw,17px);line-height:1.5}
+.welcome-art{position:relative;z-index:1;flex:0 0 clamp(92px,13vw,142px);aspect-ratio:1;border:8px solid #ffffffb5;border-radius:38% 42% 34% 45%;background:#ffffffa8;display:grid;place-items:center;box-shadow:0 15px 25px #34435c12;transform:rotate(5deg);font-size:clamp(58px,9vw,96px)}
+.library-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:24px 2px 12px}.library-head h2{margin:0;font-size:clamp(21px,3vw,27px);letter-spacing:-.6px}.library-head p{margin:4px 0 0;color:var(--muted);font-size:14px}.result-count{flex:none;color:#738098;font-size:13px;font-weight:800}
+.library-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 12px}.search-box{height:47px;flex:0 1 280px;display:flex;align-items:center;gap:9px;padding:0 14px;border:1px solid #eae7e1;border-radius:16px;background:#fff;box-shadow:0 5px 14px #34435c08}.search-box span{font-size:18px}.search-box input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:700}.search-box input::placeholder{color:#9ba4b4}.search-box:focus-within{border-color:#87aaf0;box-shadow:0 0 0 3px #4b82e826}
+.filter-chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}.filter-chips::-webkit-scrollbar{display:none}.filter-chip{display:flex;align-items:center;gap:7px;flex:none;border:1px solid #eae7e1;border-radius:999px;padding:10px 13px;background:#fff;color:#68758b;font-size:13px;font-weight:850;transition:background .16s,border-color .16s,color .16s}.filter-chip[aria-pressed="true"]{background:#34435c;color:#fff;border-color:#34435c}.filter-chip .chip-count{font-size:11px;opacity:.7}
+.animal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,19px);margin:10px auto;max-width:1120px}
+.animal{position:relative;min-width:0;min-height:clamp(180px,21vw,228px);border:1.5px solid #fff;background:#fff;border-radius:25px;box-shadow:var(--shadow);display:grid;grid-template-rows:minmax(100px,1fr) auto;align-items:center;padding:11px 13px 14px;transition:transform .17s,box-shadow .17s,border-color .17s;text-align:left}
+.animal:hover{transform:translateY(-4px);box-shadow:0 17px 34px #33415c1b;border-color:#fff}.animal:active{transform:scale(.98)}.animal svg{width:100%;height:clamp(112px,14vw,156px);filter:drop-shadow(0 4px 2px #34405c12)}
+.animal-copy{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:2px 3px 0}.animal-name{font-size:clamp(15px,1.7vw,18px);font-weight:950;letter-spacing:-.35px}.animal-group{color:#8490a1;font-size:10px;font-weight:900;letter-spacing:.5px;text-transform:uppercase}.animal-arrow{position:absolute;top:12px;right:13px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#ffffffd9;color:#6c7890;font-size:16px;opacity:0;transform:translateX(-3px);transition:opacity .16s,transform .16s}.animal:hover .animal-arrow,.animal:focus-visible .animal-arrow{opacity:1;transform:none}
+.empty-state{display:none;margin:22px 0;padding:36px 20px;text-align:center;border:1px dashed #d9dfe8;border-radius:24px;color:#718097;background:#ffffffa8}.empty-state.show{display:block}.empty-state strong{display:block;margin-bottom:6px;color:var(--ink);font-size:17px}
 .animal:nth-child(4n+1){background:#eaf4ff}.animal:nth-child(4n+2){background:#fff0e8}.animal:nth-child(4n+3){background:#f0f8e8}.animal:nth-child(4n){background:#f5efff}
 .topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}.round{width:52px;height:52px;flex:0 0 52px;border:0;border-radius:50%;background:#fff;box-shadow:var(--shadow);font-size:27px;color:var(--ink);display:grid;place-items:center}
 .dots{display:flex;gap:6px;align-items:center;justify-content:center;flex:1}.dots i{height:9px;width:9px;border-radius:20px;background:#dfe4ed}.dots i.done{background:#81b3fa}.dots i.on{background:var(--coral);width:22px}
@@ -40,12 +52,15 @@ main{width:min(100%,1040px);margin:auto;padding:8px 16px 28px}.screen{display:no
 @keyframes trace{to{stroke-dashoffset:0}}.start-dot{fill:#39b77b;stroke:#fff;stroke-width:4}.end-dot{fill:#ef875e;stroke:#fff;stroke-width:4}
 .preview{position:absolute;right:18px;top:18px;width:72px;height:72px;border:3px solid white;border-radius:20px;background:#fff;box-shadow:0 5px 18px #34405c20;z-index:2;overflow:hidden;padding:0}
 .preview svg{width:100%;height:100%}
+.lesson-meta{display:grid;justify-items:center;gap:2px;flex:1;min-width:0}.lesson-meta strong{font-size:16px;line-height:1.2}.lesson-meta small{color:#7b879a;font-size:11px;font-weight:800;letter-spacing:.35px}.lesson-meta .dots{margin-top:5px}
+.lesson-tip{display:none;position:absolute;z-index:4;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 126px);transform:translateX(-50%);width:min(560px,calc(100% - 32px));padding:11px 15px;border:1px solid #fff;border-radius:17px;background:#fffdf2ed;box-shadow:0 8px 24px #34435c18;text-align:center;color:#56647a;font-size:clamp(12px,2.4vw,15px);font-weight:750;line-height:1.4;backdrop-filter:blur(10px)}
 .actions{display:flex;justify-content:center;align-items:center;gap:14px;padding:16px 0 0}.action{width:62px;height:62px;border:0;border-radius:21px;background:#fff;box-shadow:var(--shadow);font-size:28px;color:var(--ink)}
 .approve{width:clamp(112px,24vw,150px);height:clamp(78px,17vw,102px);border:0;border-radius:30px;background:var(--green);color:#fff;font-size:clamp(42px,10vw,58px);font-weight:1000;box-shadow:0 7px 0 #23955f}.approve:active{transform:translateY(4px);box-shadow:0 3px 0 #23955f}
 .done{text-align:center;padding:12px}.done svg{width:min(76vw,430px);height:auto;display:block;margin:10px auto;filter:drop-shadow(0 10px 6px #34405c18)}.stars{font-size:clamp(45px,11vw,76px);letter-spacing:8px;animation:celebrate .8s ease-in-out infinite alternate}
 @keyframes celebrate{to{transform:translateY(-7px) rotate(2deg)}}.finish-actions{display:flex;justify-content:center;gap:16px;margin-top:18px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:650px){.animal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.animal{min-height:clamp(116px,29vw,155px);border-radius:22px;padding:4px}.animal svg{max-height:135px}header{height:56px}.round{width:46px;height:46px;flex-basis:46px}.stage{border-radius:23px}.preview{width:60px;height:60px;right:14px;top:14px}.actions{padding-top:13px}}
+@media(max-width:760px){.library-tools{align-items:stretch;flex-direction:column}.search-box{flex:1 1 auto}.filter-chips{padding-bottom:3px}}
+@media(max-width:650px){header{min-height:64px;padding:8px 16px}.brand-icon{width:38px;height:38px}.header-note{font-size:9px;padding:8px 10px}main{padding:3px 15px 30px}.welcome{min-height:160px;padding:22px 20px;border-radius:27px;gap:12px;margin-bottom:18px}.welcome-art{flex-basis:74px;border-width:5px;border-radius:30%;font-size:48px}.welcome h1{letter-spacing:-.9px}.welcome p{font-size:13px}.library-head{align-items:flex-start;flex-direction:column;gap:4px;margin-top:18px}.library-head p{font-size:12px}.result-count{font-size:12px}.animal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.animal{min-height:clamp(155px,45vw,190px);border-radius:20px;padding:8px 9px 11px;grid-template-rows:minmax(95px,1fr) auto}.animal svg{height:clamp(98px,29vw,126px)}.animal-group{font-size:9px}.animal-name{font-size:15px}.round{width:46px;height:46px;flex-basis:46px}.stage{border-radius:23px}.preview{width:60px;height:60px;right:14px;top:14px}.actions{padding-top:13px}.lesson-meta strong{font-size:14px}.lesson-meta small{font-size:10px}}
 body.lesson-open{overflow:hidden;background:#f8f4ec}
 body.lesson-open>header{display:none}
 body.lesson-open main{width:100%;max-width:none;margin:0;padding:0}
@@ -54,26 +69,32 @@ body.lesson-open #lesson .topline{position:absolute;z-index:4;top:env(safe-area-
 body.lesson-open #lesson .stage{position:absolute;inset:0;border:0;border-radius:0;padding:0;background:#f8f4ec;box-shadow:none;overflow:hidden}
 body.lesson-open #demo{width:100%;height:100%;max-height:100svh;aspect-ratio:auto;border-radius:0;background:#f8f4ec}
 body.lesson-open #lesson .preview{top:calc(env(safe-area-inset-top,0px) + 82px);right:16px;width:58px;height:58px}
+body.lesson-open #lesson .lesson-tip{display:block}
 body.lesson-open #lesson .actions{position:absolute;z-index:5;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;justify-content:center;align-items:center;gap:16px;padding:12px 16px;background:linear-gradient(0deg,#fffdf5ee,transparent)}
 body.lesson-open #lesson .approve{width:clamp(150px,42vw,220px);height:72px;border-radius:26px;font-size:25px;display:flex;align-items:center;justify-content:center;gap:10px}
 body.lesson-open #lesson .approve span{font-size:17px;letter-spacing:1px}
 body.lesson-open #lesson .action{width:54px;height:54px;border-radius:18px;font-size:23px}
 body.lesson-open #lesson .round{background:#ffffffed}
-@media(orientation:landscape){body.lesson-open #demo{width:100vw;height:100svh}body.lesson-open #lesson .actions{left:auto;right:18px;bottom:20px;width:auto;background:none}body.lesson-open #lesson .topline{background:linear-gradient(90deg,#fffdf5ee,transparent)}}
+@media(orientation:landscape){body.lesson-open #demo{width:100vw;height:100svh}body.lesson-open #lesson .actions{left:auto;right:18px;bottom:20px;width:auto;background:none}body.lesson-open #lesson .topline{background:linear-gradient(90deg,#fffdf5ee,transparent)}body.lesson-open #lesson .lesson-tip{left:auto;right:18px;bottom:110px;transform:none;width:min(420px,38vw)}}
+@media(max-width:380px){.welcome-art{display:none}.header-note{display:none}.animal-grid{gap:8px}.animal{padding:6px 7px 9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style></head>
 <body>
-<header><div class="logo">✏️ Minik <span>Çizgiler</span></div></header>
+<header><div class="brand-side"><div class="brand-icon" aria-hidden="true">✏️</div><div class="logo">Minik <span>Çizgiler</span></div></div><div class="header-note">ÇOCUKLAR İÇİN ÇİZİM ATÖLYESİ</div></header>
 <main>
 <section id="home" class="screen active">
  <div class="install-area"><button class="install-btn" id="installApp" type="button">＋ Ana ekrana ekle</button><button class="install-help" id="installHelp" type="button" aria-expanded="false">Nasıl eklenir?</button></div>
  <div class="install-note" id="installNote" aria-live="polite"></div>
+ <section class="welcome" aria-labelledby="welcomeTitle"><div class="welcome-copy"><div class="eyebrow">MERAK ET · ÇİZ · RENKLENDİR</div><h1 id="welcomeTitle">Hayvanları çizgi çizgi keşfet.</h1><p>Sevdiğin hayvanı seç, kolay adımları takip et ve kendi çizimini tamamla.</p></div><div class="welcome-art" aria-hidden="true">🦊</div></section>
+ <div class="library-head"><div><h2>Çizim koleksiyonu</h2><p>Her çizimde birlikte ilerleyeceğimiz 7 kolay adım var.</p></div><span class="result-count" id="resultCount" aria-live="polite"></span></div>
+ <div class="library-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="animalSearch" type="search" placeholder="Hayvan ara…" aria-label="Hayvan ara" autocomplete="off"></label><div class="filter-chips" id="filters" role="group" aria-label="Hayvanları yaşam alanına göre filtrele"><button class="filter-chip" type="button" data-filter="all" aria-pressed="true">Tümü <span class="chip-count" id="count-all"></span></button><button class="filter-chip" type="button" data-filter="pet" aria-pressed="false">Evcil <span class="chip-count" id="count-pet"></span></button><button class="filter-chip" type="button" data-filter="land" aria-pressed="false">Karada <span class="chip-count" id="count-land"></span></button><button class="filter-chip" type="button" data-filter="winged" aria-pressed="false">Kanatlılar <span class="chip-count" id="count-winged"></span></button><button class="filter-chip" type="button" data-filter="water" aria-pressed="false">Suda <span class="chip-count" id="count-water"></span></button></div></div>
  <div class="animal-grid" id="animals"></div>
+ <div id="emptyState" class="empty-state"><strong>Bu aramada hayvan bulamadık.</strong><span>Arama sözcüğünü değiştirebilir ya da başka bir kategori seçebilirsin.</span></div>
 </section>
 <section id="lesson" class="screen">
- <div class="topline"><button class="round" id="back" aria-label="Hayvan seçimine dön">‹</button><div class="dots" id="dots"></div>
+ <div class="topline"><button class="round" id="back" aria-label="Hayvan seçimine dön">‹</button><div class="lesson-meta"><strong id="lessonAnimal">Hayvan</strong><small id="stepName">1 / 7 · Ana şekil</small><div class="dots" id="dots"></div></div>
  <div class="tools"><button class="round" id="voice" aria-label="Türkçe sesi değiştir">🎙️</button><button class="round" id="replay" aria-label="Adımı tekrar dinle">↻</button></div></div>
- <div class="stage"><svg id="demo" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tam ekran adım adım çizim gösterimi"></svg><button class="preview" id="preview" aria-label="Bitmiş çizimi göster"></button>
+ <div class="stage"><svg id="demo" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tam ekran adım adım çizim gösterimi"></svg><button class="preview" id="preview" aria-label="Bitmiş çizimi göster"></button><div class="lesson-tip" id="lessonTip" aria-live="polite"></div>
  <div class="actions"><button class="action" id="slower" aria-label="Ses hızını değiştir">🐢</button><button class="approve" id="next" aria-label="Bu adımı çizdim">✓ <span>DEVAM</span></button><button class="action" id="repeat" aria-label="Adımı tekrar göster">▶</button></div></div><div class="sr-only" id="announcement" aria-live="polite"></div>
 </section>
 <section id="finish" class="screen"><div class="done"><div class="stars">⭐ ⭐ ⭐</div><svg id="finished" viewBox="0 0 600 450" role="img" aria-label="Tamamlanan çizim"></svg><div class="finish-actions"><button class="round" id="again" aria-label="Başka hayvan seç">⌂</button><button class="approve" id="retry" aria-label="Aynı hayvanı yeniden çiz">↻</button></div></div></section>
@@ -244,6 +265,66 @@ const NS='http://www.w3.org/2000/svg';
 const home=document.getElementById('home'),lesson=document.getElementById('lesson'),finish=document.getElementById('finish');
 const svg=document.getElementById('demo'),preview=document.getElementById('preview'),announcement=document.getElementById('announcement');
 const names={cat:'Kedi',dog:'Köpek',fish:'Balık',rabbit:'Tavşan',lion:'Aslan',elephant:'Fil',bird:'Kuş',turtle:'Kaplumbağa',butterfly:'Kelebek',bear:'Ayı',fox:'Tilki',giraffe:'Zürafa'};
+const habitats={cat:'pet',dog:'pet',rabbit:'pet',lion:'land',elephant:'land',bear:'land',fox:'land',giraffe:'land',bird:'winged',butterfly:'winged',fish:'water',turtle:'water'};
+const habitatNames={all:'Hayvan',pet:'Evcil',land:'Karada',winged:'Kanatlı',water:'Suda'};
+const addedAnimals={
+ horse:{name:'At',emoji:'🐴',habitat:'pet',fills:{'0:0':'#bd8052','1:0':'#bd8052','1:1':'#bd8052','2:0':'#bd8052','4:1':'#62473d'},steps:[
+  ['M125 245C125 180 190 155 285 170C360 180 395 220 370 280C350 330 260 345 185 315C145 300 125 275 125 245Z'],
+  ['M285 210Q315 155 330 115L370 95Q395 75 430 90L465 125Q462 157 430 170L380 165L355 245Z','M365 110L370 70L395 98Z'],
+  ['M165 285L160 385Q175 405 200 390L215 315M245 320L240 395Q255 410 278 395L285 330M325 315L330 395Q350 408 370 390L365 285M350 215Q415 230 405 300Q402 328 425 345'],
+  ['M415 115Q430 105 440 120','M440 145q15 10 25 0','M432 164q15 12 28 4'],
+  ['M315 120Q290 155 310 190M330 115Q310 155 333 192M350 105Q335 145 352 180','M160 385h40m40 10h38m50-5h40m-208-90q12 10 25 5']
+ ],lesson:['Gövdesi için yatay, büyük bir oval çiz.','Boynunu ve başını gövdenin ön tarafına ekle.','Dört uzun bacağını ve kıvrılan kuyruğunu çiz.','Gözü, burun deliğini ve küçük ağzını yerleştir.','Yelesini, kuyruk tüyünü ve toynak çizgilerini tamamla.','Gövdenin altına yumuşak bir gölge ekle.','Atını kahverengiye boya; yelesini ve toynaklarını koyu renkte bırak.'],shade:['M170 285Q265 330 360 275L350 315Q270 350 190 320Z'],light:{shadow:['M170 285Q265 330 360 275L350 315Q270 350 190 320Z'],highlight:['M155 205Q205 170 270 185Q220 195 190 225Z'],bounce:['M195 310Q265 335 325 310']}},
+ owl:{name:'Baykuş',emoji:'🦉',habitat:'winged',fills:{'0:0':'#9b785d','1:0':'#9b785d','1:1':'#9b785d','2:0':'#ad896b','2:1':'#ad896b','3:0':'#f6e4c4','3:1':'#f6e4c4','3:2':'#e8a44d'},steps:[
+  ['M175 315Q135 220 190 135Q245 55 300 80Q355 55 410 135Q465 220 425 315Q390 385 300 390Q210 385 175 315Z'],
+  ['M190 145L160 70L245 110Z','M410 145L440 70L355 110Z'],
+  ['M185 205Q105 210 145 300Q165 335 215 315M415 205Q495 210 455 300Q435 335 385 315','M250 380l-15 25m95-25l15 25'],
+  ['M205 205Q255 145 300 205Q345 145 395 205Q400 275 300 285Q200 275 205 205Z','M250 225q18-20 36 0q-18 20-36 0 M314 225q18-20 36 0q-18 20-36 0','M285 255l15-18 15 18-15 16Z'],
+  ['M225 310q30 22 60 0m30 0q30 22 60 0','M190 280q-20 20-35 15m290-15q20 20 35 15','M255 365q45 20 90 0']
+ ],lesson:['Baykuşun tombul gövdesi için büyük bir oval çiz.','Başının üstüne iki sivri tüy ekle.','Yanlara kanatlarını ve alta kısa ayaklarını çiz.','İki büyük gözünü ve küçük gagasını yerleştir.','Göğsüne yumuşak tüy çizgileri ekle.','Karnının altına hafif gölge yap.','Tüylerini kahverengi tonlarında, göz çevresini açık renkte boya.'],shade:['M185 290Q300 350 415 290Q390 365 300 375Q210 365 185 290Z'],light:{shadow:['M185 290Q300 350 415 290Q390 365 300 375Q210 365 185 290Z'],highlight:['M205 150Q245 100 285 120Q250 130 230 165Z'],bounce:['M225 325Q300 350 375 325']}},
+ penguin:{name:'Penguen',emoji:'🐧',habitat:'winged',fills:{'0:0':'#53647b','1:0':'#53647b','2:0':'#fff4df','3:2':'#f2a34e','4:0':'#f2a34e'},steps:[
+  ['M300 75Q420 75 445 205L435 330Q410 395 300 405Q190 395 165 330L155 205Q180 75 300 75Z'],
+  ['M180 190Q110 205 130 300Q140 345 190 335L225 285M420 190Q490 205 470 300Q460 345 410 335L375 285'],
+  ['M235 225Q300 185 365 225L380 335Q300 375 220 335Z'],
+  ['M245 175q12-15 24 0q-12 15-24 0 M330 175q12-15 24 0q-12 15-24 0','M278 205l22-8 22 8-22 30Z','M255 260q45 35 90 0'],
+  ['M225 365Q195 385 185 410Q225 425 270 405L280 380M320 380l10 25q45 20 85 5Q405 385 375 365','M195 265q-15 20-5 40m220-40q15 20 5 40']
+ ],lesson:['Büyük, dik duran bir yumurta şekli çiz.','İki yana kısa kanatlarını ekle.','Göğsünün ortasına açık renkli oval bir alan çiz.','Gözlerini, gagasını ve gülümsemesini ekle.','Ayaklarını ve kanatlardaki kısa tüy çizgilerini tamamla.','Karnının altına yumuşak bir gölge ekle.','Sırtını koyu, karnını beyaz boya; gagasıyla ayaklarını turuncu yap.'],shade:['M205 305Q300 350 395 305L380 360Q300 390 220 360Z'],light:{shadow:['M205 305Q300 350 395 305L380 360Q300 390 220 360Z'],highlight:['M200 145Q250 100 300 115Q255 130 225 165Z'],bounce:['M230 345Q300 370 370 345']}},
+ whale:{name:'Balina',emoji:'🐳',habitat:'water',fills:{'0:0':'#6bb7d5','1:0':'#6bb7d5','1:1':'#6bb7d5','2:0':'#d7eff0','3:0':'#34435c'},steps:[
+  ['M95 245Q145 125 315 125Q435 125 475 230Q445 335 300 355Q150 355 95 245Z'],
+  ['M440 225L535 150Q520 215 555 245Q515 265 475 255Z','M250 325Q280 365 325 335Q350 320 360 295'],
+  ['M250 290Q330 330 430 275Q395 345 285 350Q250 340 250 290Z','M320 130Q320 90 300 65m25 65Q350 95 350 70'],
+  ['M190 210q14-18 28 0q-14 18-28 0','M125 260Q190 290 245 260'],
+  ['M225 170q20 15 40 0m35-15q20 15 40 0m30 20q20 15 40 0','M285 215q20 15 40 0m45 5q20 15 40 0','M295 100q-15-18-2-30m65 40q17-18 2-30']
+ ],lesson:['Balina için büyük, tombul bir gövde çiz.','Arkaya iki parçalı kuyruğunu ve alta yüzgecini ekle.','Alt karın çizgisini ve başının üstündeki su fışkırmasını çiz.','Gözünü ve gülümseyen ağzını yerleştir.','Gövdesine birkaç kısa, kavisli çizgi ve su damlaları ekle.','Karnının altına hafif gölge ver.','Balinanı mavi tonlarında boya; karnını açık renk bırak.'],shade:['M130 270Q270 340 450 265Q410 330 300 345Q180 340 130 270Z'],light:{shadow:['M130 270Q270 340 450 265Q410 330 300 345Q180 340 130 270Z'],highlight:['M135 195Q205 135 285 145Q220 155 175 220Z'],bounce:['M180 305Q275 345 360 320']}},
+ octopus:{name:'Ahtapot',emoji:'🐙',habitat:'water',fills:{'0:0':'#e78587','1:0':'#e78587','1:1':'#e78587','1:2':'#e78587','1:3':'#e78587','2:0':'#e78587','3:0':'#fff0d9'},steps:[
+  ['M185 240Q175 115 300 95Q425 115 415 240Q405 300 300 310Q195 300 185 240Z'],
+  ['M205 275Q175 300 175 350Q175 390 135 390','M245 290Q230 335 250 370Q270 405 245 420','M355 290Q370 335 350 370Q330 405 355 420','M395 275Q425 300 425 350Q425 390 465 390'],
+  ['M190 250Q130 285 125 330Q125 355 155 350M410 250Q470 285 475 330Q475 355 445 350'],
+  ['M235 215q15-20 30 0q-15 20-30 0 M335 215q15-20 30 0q-15 20-30 0','M275 255q25 18 50 0'],
+  ['M165 345q10 12 20 0m45 40q10 12 20 0m90 0q10 12 20 0m45-40q10 12 20 0','M180 310q10 12 20 0m220 0q10 12 20 0','M255 150q45-25 90 0']
+ ],lesson:['Ahtapotun başı için yuvarlak bir kubbe çiz.','Başının altından dört kıvrımlı kol çıkar.','İki yana iki kol daha ekle.','İki gözünü ve gülümseyen ağzını çiz.','Kollarına küçük yuvarlak vantuzlar ekle.','Başının altına hafif bir gölge yap.','Ahtapotunu sevdiğin canlı bir renge boya.'],shade:['M205 245Q300 290 395 245L380 295Q300 325 220 295Z'],light:{shadow:['M205 245Q300 290 395 245L380 295Q300 325 220 295Z'],highlight:['M215 165Q260 115 315 130Q270 145 240 180Z'],bounce:['M235 275Q300 305 365 275']}},
+ frog:{name:'Kurbağa',emoji:'🐸',habitat:'water',fills:{'0:0':'#78bd72','1:0':'#78bd72','1:1':'#78bd72','2:0':'#78bd72','2:1':'#78bd72','3:0':'#f6e7b5','3:1':'#f6e7b5','4:0':'#5f9e61'},steps:[
+  ['M150 255Q150 165 225 150Q300 120 375 150Q450 165 450 255Q450 350 300 370Q150 350 150 255Z'],
+  ['M185 180Q165 90 235 105Q285 110 270 185Z','M330 185Q315 110 365 105Q435 90 415 180Z'],
+  ['M190 295Q120 300 115 355Q145 380 205 345M410 295Q480 300 485 355Q455 380 395 345','M245 310Q230 365 200 390Q240 415 285 375M355 310Q370 365 400 390Q360 415 315 375'],
+  ['M202 145Q225 115 250 145Q250 175 225 180Q202 175 202 145Z','M350 145Q375 115 398 145Q398 175 375 180Q350 175 350 145Z','M270 260Q300 280 330 260','M285 210q6-7 12 0m18 0q6-7 12 0'],
+  ['M235 230q12 10 24 0m82 0q12 10 24 0','M135 355q15 8 30 0m300 0q-15 8-30 0','M205 310q-20 15-30 5m220-5q20 15 30 5']
+ ],lesson:['Kurbağanın gövdesi için geniş, yuvarlak bir şekil çiz.','Başının üstüne iki çıkıntılı göz yuvası ekle.','Arka bacaklarını ve öne uzanan ayaklarını çiz.','Gözlerini, burun noktalarını ve gülümsemesini ekle.','Sırtına birkaç benek ve ayak parmaklarına çizgiler ekle.','Karnının altına hafif gölge ekle.','Kurbağanı yeşile boya; karnını açık renkte bırak.'],shade:['M190 285Q300 340 410 285L395 340Q300 375 205 340Z'],light:{shadow:['M190 285Q300 340 410 285L395 340Q300 375 205 340Z'],highlight:['M190 190Q225 150 275 165Q235 180 210 210Z'],bounce:['M220 315Q300 345 380 315']}},
+ snail:{name:'Salyangoz',emoji:'🐌',habitat:'land',fills:{'0:0':'#87bd78','1:0':'#dfa66c','2:0':'#87bd78','3:1':'#e5ad74'},steps:[
+  ['M120 320Q145 265 205 270L390 275Q455 280 485 340L480 365H150Q115 360 120 320Z'],
+  ['M220 275Q190 220 205 165Q220 80 315 80Q415 85 425 180Q435 250 385 285Z'],
+  ['M205 190Q190 140 175 115M245 165Q250 115 260 95'],
+  ['M168 115q12-16 24 0q-12 16-24 0 M252 95q12-16 24 0q-12 16-24 0','M220 220Q300 250 380 220'],
+  ['M300 100Q370 110 365 175Q360 225 300 225Q255 220 270 175Q280 145 315 155Q340 165 325 190','M175 335q30 12 60 0m125 0q35 12 70 0','M180 310q10-12 20 0m150 0q10-12 20 0']
+ ],lesson:['Salyangozun altına uzun, yumuşak bir gövde çiz.','Sırtına büyük, yuvarlak bir kabuk ekle.','Başının üstüne iki ince göz sapı çiz.','Gözlerini ve gülümseyen ağzını yerleştir.','Kabuğun içine kıvrım çiz; gövdesine kısa izler ekle.','Gövdenin altına küçük bir gölge ekle.','Kabuğu sıcak kahverengiye, gövdesini yeşile boya.'],shade:['M150 330Q300 360 465 330L455 365H160Z'],light:{shadow:['M150 330Q300 360 465 330L455 365H160Z'],highlight:['M235 120Q285 80 340 110Q295 105 260 150Z'],bounce:['M180 345Q300 365 425 345']}},
+ monkey:{name:'Maymun',emoji:'🐵',habitat:'land',fills:{'0:0':'#9a674a','1:0':'#9a674a','1:1':'#9a674a','2:0':'#9a674a','2:1':'#9a674a','3:0':'#e6c18f'},steps:[
+  ['M205 145Q245 85 300 90Q355 85 395 145Q430 205 410 280L390 345Q300 385 210 345L190 280Q170 205 205 145Z'],
+  ['M205 160Q135 145 150 215Q165 250 205 230M395 160Q465 145 450 215Q435 250 395 230','M230 315L205 380Q190 410 235 415L275 350M370 315L395 380Q410 410 365 415L325 350'],
+  ['M205 270Q145 285 155 350Q165 390 220 365M395 270Q455 285 445 350Q435 390 380 365','M425 315Q510 300 485 235Q470 195 445 220'],
+  ['M220 170Q300 125 380 170Q405 225 380 275Q300 320 220 275Q195 225 220 170Z','M245 205q12-16 24 0q-12 16-24 0 M330 205q12-16 24 0q-12 16-24 0','M278 240q22-18 44 0q-22 25-44 0','M275 270q25 20 50 0'],
+  ['M155 205q18 16 34 0m222 0q18 16 34 0','M205 355q20 15 40 0m110 0q20 15 40 0','M245 300q25 12 50 0m10 0q25 12 50 0']
+ ],lesson:['Maymunun başını ve gövdesini tek büyük şekille çiz.','Yuvarlak kulaklarını ve iki arka bacağını ekle.','Kollarını ve kıvrılan kuyruğunu tamamla.','Yüzündeki açık renkli alanı, gözlerini ve burnunu çiz.','Ağız çizgisini ve el-ayak parmaklarını ekle.','Karnının altına yumuşak bir gölge ver.','Tüylerini kahverengiye, yüzünü ve karnını açık renge boya.'],shade:['M210 290Q300 335 390 290L375 345Q300 375 225 345Z'],light:{shadow:['M210 290Q300 335 390 290L375 345Q300 375 225 345Z'],highlight:['M220 150Q265 105 315 120Q270 135 240 170Z'],bounce:['M245 320Q300 345 355 320']}}
+};
 const narration={
 cat:['Büyükçe, yuvarlak bir kafa çiz.','Başının üstüne iki sivri kulak ekle.','İki göz, küçük bir burun ve gülen ağız çiz.','Burnunun iki yanına ince bıyık çizgileri ekle.','Boynunun altından gövdesini ve kıvrılan kuyruğunu tamamla.'],
 dog:['Önce büyük, yumuşak köşeli bir kafa şekli çiz.','İki yana sarkan uzun kulaklarını ekle.','Gözlerini ve büyük burnunu yerleştir.','Burnunun altına gülümseyen ağzını çiz.','Gövdesini, dört patisini ve kuyruğunu tamamla.'],
@@ -272,37 +353,164 @@ bear:{shadow:['M175 285 Q300 345 425 285 Q410 365 300 375 Q190 365 175 285Z','M2
 fox:{shadow:['M180 285 Q300 340 420 285 Q400 360 300 375 Q200 360 180 285Z','M240 225 Q300 265 360 225 Q345 285 300 295 Q255 285 240 225Z'],highlight:['M205 155 Q255 110 305 130 Q270 145 240 180Z','M355 150 Q390 155 405 185 Q380 175 365 195Z'],bounce:['M230 315 Q300 345 370 315']},
 giraffe:{shadow:['M215 285 Q300 315 390 285 L385 355 Q300 375 220 355Z','M265 130 Q300 155 335 130 Q325 180 300 190 Q275 180 265 130Z'],highlight:['M245 80 Q285 55 320 75 Q290 85 270 110Z','M335 210 Q370 200 390 225 Q360 220 345 245Z'],bounce:['M235 325 Q300 345 365 325']}
 };
-function show(s){[home,lesson,finish].forEach(x=>x.classList.remove('active'));s.classList.add('active');document.body.classList.toggle('lesson-open',s===lesson)}
-function make(tag,attrs){const e=document.createElementNS(NS,tag);Object.entries(attrs||{}).forEach(([k,v])=>e.setAttribute(k,v));return e}
-function addShape(target,key){const g=make('g',{});g.innerHTML=art[key].shape;target.appendChild(g)}
-function addOutline(target,key){const g=make('g',{'aria-hidden':'true'});g.innerHTML=art[key].shape;Array.from(g.children).forEach(el=>el.setAttribute('fill','none'));target.appendChild(g)}
-function appendShade(target,key,defs){
- const clipId='silhouette-'+(target.id||'svg')+'-'+key;
- const clip=make('clipPath',{id:clipId,clipPathUnits:'userSpaceOnUse'});
- const closed=art[key].steps.flat().filter(d=>/[zZ]\s*$/.test(d.trim()));
- closed.forEach(d=>clip.appendChild(make('path',{d,fill:'#fff',stroke:'none'})));
- defs.appendChild(clip);
- const tone=make('linearGradient',{id:clipId+'-tone',x1:'0%',y1:'0%',x2:'18%',y2:'100%'});
- tone.appendChild(make('stop',{offset:'0%','stop-color':'#53647b','stop-opacity':'.02'}));
- tone.appendChild(make('stop',{offset:'48%','stop-color':'#56647a','stop-opacity':'.12'}));
- tone.appendChild(make('stop',{offset:'100%','stop-color':'#27364e','stop-opacity':'.52'}));
- defs.appendChild(tone);
- const shine=make('linearGradient',{id:clipId+'-shine',x1:'0%',y1:'0%',x2:'85%',y2:'100%'});
- shine.appendChild(make('stop',{offset:'0%','stop-color':'#fffdf0','stop-opacity':'.72'}));
- shine.appendChild(make('stop',{offset:'100%','stop-color':'#fffdf0','stop-opacity':'.02'}));
- defs.appendChild(shine);
- const hatch=make('pattern',{id:clipId+'-hatch',width:'12',height:'12',patternUnits:'userSpaceOnUse',patternTransform:'rotate(28)'});
- hatch.appendChild(make('path',{d:'M0 0V12',stroke:'#26364e','stroke-width':'1.6','stroke-opacity':'.22'}));
- defs.appendChild(hatch);
- const group=make('g',{'clip-path':'url(#'+clipId+')'});
- lighting[key].shadow.forEach(d=>{
-  group.appendChild(make('path',{d,fill:'url(#'+clipId+'-tone)',stroke:'#26364e','stroke-width':'1.5','stroke-opacity':'.16'}));
-  group.appendChild(make('path',{d,fill:'url(#'+clipId+'-hatch)',opacity:'.48'}));
- });
- lighting[key].highlight.forEach(d=>group.appendChild(make('path',{d,fill:'url(#'+clipId+'-shine)',stroke:'#fffdf0','stroke-width':'1','stroke-opacity':'.45'})));
- lighting[key].bounce.forEach(d=>group.appendChild(make('path',{d,fill:'none',stroke:'#fff4d5','stroke-width':'7','stroke-linecap':'round','stroke-opacity':'.32'})));
- target.appendChild(group);
+for(const [key,a] of Object.entries(addedAnimals)){
+ names[key]=a.name;habitats[key]=a.habitat;
+ art[key]={emoji:a.emoji,steps:a.steps,shape:a.steps.flatMap((paths,si)=>paths.map((d,pi)=>'<path d="'+d+'" fill="'+(a.fills[si+':'+pi]||'none')+'" stroke="#34435c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>')).join('')};
+ partFills[key]=a.fills;proText[key]=a.lesson;shades[key]=a.shade;lighting[key]=a.light;
 }
+// A unified picture-book style: rounded silhouettes, a small palette, and one idea per step.
+const refinedArt={
+cat:{fills:{'0:0':'#efa85e','0:1':'#efa85e','2:0':'#e98f9f','2:1':'#fff0d9','3:1':'#34435c'},steps:[
+ ['M215 238C180 265 175 340 200 380Q300 420 400 380C425 340 420 265 385 238Z','M190 178L207 82Q210 67 223 80L272 122Q300 111 328 122L377 80Q390 67 393 82L410 178Q433 245 300 270Q167 245 190 178Z'],
+ ['M242 330V385Q242 400 260 400H278M358 330V385Q358 400 340 400H322','M385 310Q470 275 465 350Q460 405 420 385'],
+ ['M215 135L215 98L250 128ZM385 135L385 98L350 128Z','M255 215Q300 190 345 215Q340 255 300 258Q260 255 255 215Z'],
+ ['M235 183Q250 166 266 183M334 183Q350 166 365 183','M285 219L300 230L315 219Q311 240 300 242Q289 240 285 219Z','M300 242Q280 258 264 246M300 242Q320 258 336 246'],
+ ['M245 226L190 215M245 241L188 246M355 226L410 215M355 241L412 246','M280 151q8 8 16 0m24 0q8 8 16 0']
+],say:['İki yuvarlak şekille başını ve gövdesini çiz.','Ön patilerini ve yukarı kıvrılan kuyruğunu ekle.','Kulak içlerini ve küçük ağız çevresini çiz.','Gözlerini, burnunu ve gülümseyen ağzını yerleştir.','Bıyıklarını ve yanaklarına birkaç kısa tüy çizgisi ekle.']},
+dog:{fills:{'0:0':'#d19a62','0:1':'#d19a62','1:0':'#a96f4d','1:1':'#a96f4d','2:0':'#f6e7cd','2:1':'#f6e7cd','3:1':'#34435c'},steps:[
+ ['M175 260Q175 205 225 190Q300 160 375 190Q425 205 425 270V345Q410 395 300 400Q190 395 175 345Z','M185 155Q200 95 300 95Q400 95 415 155Q430 250 300 275Q170 250 185 155Z'],
+ ['M205 145Q120 115 140 225Q150 270 205 255ZM395 145Q480 115 460 225Q450 270 395 255Z','M220 335V385Q220 400 245 400H265M380 335V385Q380 400 355 400H335','M400 300Q485 280 468 350'],
+ ['M235 190Q300 165 365 190Q370 250 300 255Q230 250 235 190Z','M250 315Q300 292 350 315Q350 352 300 365Q250 352 250 315Z'],
+ ['M235 160q15-17 30 0M335 160q15-17 30 0','M278 204Q300 187 322 204Q320 228 300 232Q280 228 278 204Z','M300 232v12q-16 20-34 5m34-5q16 20 34 5'],
+ ['M218 324Q300 345 382 324','M202 382h48m100 0h48','M180 300q14 12 28 0']
+],say:['Büyük oval bir gövde ve yuvarlak bir kafa çiz.','Sarkık kulaklarını, patilerini ve kuyruğunu ekle.','Burnunun çevresine yumuşak oval bir alan çiz.','Gözlerini, burnunu ve ağzını tamamla.','Göğsüne tasma, patilerine kısa parmak çizgileri ekle.']},
+fish:{fills:{'0:0':'#66c4e7','1:0':'#f3a35d','1:1':'#f3a35d','2:0':'#f3a35d','2:1':'#92d8ee','3:0':'#fff'},steps:[
+ ['M115 225Q195 105 355 125Q440 140 465 225Q440 310 355 325Q195 345 115 225Z'],
+ ['M435 225L530 145Q510 225 530 305Z','M270 135Q305 65 360 135Z'],
+ ['M275 315Q310 375 365 320Z','M270 195Q315 155 360 210Q315 260 270 195Z','M175 190Q195 225 175 260'],
+ ['M190 195Q208 177 226 195Q208 213 190 195Z','M115 235q20 14 42 0'],
+ ['M270 180q20 18 0 36m42-52q20 18 0 36m42-8q20 18 0 36','M235 190Q250 225 235 255']
+],say:['Balığın gövdesi için büyük, yatay bir oval çiz.','Üçgen kuyruğunu ve üst yüzgecini ekle.','Alt yüzgeci, yan yüzgeci ve solungaç çizgisini çiz.','Gözünü ve küçük gülümsemesini yerleştir.','Gövdesine birkaç kavisli pul çizgisi ekle.']},
+rabbit:{fills:{'0:0':'#f4eee5','0:1':'#f4eee5','1:0':'#f4eee5','1:1':'#f4eee5','2:2':'#fff','3:0':'#34435c','3:1':'#e991a1','4:0':'#e991a1'},steps:[
+ ['M195 255Q185 185 245 165Q300 140 355 165Q415 185 405 255L390 355Q300 410 210 355Z','M200 145Q205 80 300 80Q395 80 400 145Q410 240 300 260Q190 240 200 145Z'],
+ ['M245 125Q160 20 185 15Q235 10 275 120Z','M325 120Q365 10 415 15Q440 20 355 125Z'],
+ ['M220 330Q190 360 200 390Q230 410 265 375M380 330Q410 360 400 390Q370 410 335 375','M390 310Q445 295 438 345Q425 370 398 350','M255 320v45m90-45v45'],
+ ['M235 170q14-17 28 0M337 170q14-17 28 0','M278 200L300 215L322 200Q318 225 300 227Q282 225 278 200Z','M300 227q-20 25-38 8m38-8q20 25 38 8'],
+ ['M205 65Q230 80 250 120M350 120Q370 80 395 65','M240 230L190 220M240 245L190 250M360 230L410 220M360 245L410 250']
+],say:['Başını ve tombul gövdesini iki yuvarlak şekille çiz.','Uzun kulaklarını başının üstüne ekle.','Arka ayaklarını, ön patilerini ve ponpon kuyruğunu çiz.','Gözlerini, küçük burnunu ve gülümsemesini yerleştir.','Kulak içlerini boya alanı olarak belirle; bıyık çizgileri ekle.']},
+lion:{fills:{'0:0':'#e8a13d','1:0':'#f6d99c','1:1':'#f6d99c','3:1':'#65473a'},steps:[
+ ['M300 55Q335 25 365 65Q410 40 425 90Q480 80 475 135Q525 170 485 210Q520 260 475 290Q475 350 420 350Q395 410 345 390Q300 430 255 390Q205 410 180 350Q125 350 125 290Q80 260 115 210Q75 170 125 135Q120 80 175 90Q190 40 235 65Q265 25 300 55Z'],
+ ['M300 115Q385 115 405 195Q430 285 365 325Q300 365 235 325Q170 285 195 195Q215 115 300 115Z','M200 175Q170 140 190 125Q220 120 235 165M400 175Q430 140 410 125Q380 120 365 165'],
+ ['M245 330Q230 355 230 385H275V340M355 330Q370 355 370 385H325V340'],
+ ['M240 205q15-18 30 0M330 205q15-18 30 0','M277 245L300 260L323 245Q320 272 300 275Q280 272 277 245Z','M300 275q-22 24-42 8m42-8q22 24 42 8'],
+ ['M165 145l-25-12m320 12l25-12M135 225h-28m386 0h28M165 305l-25 15m320-15l25 15','M255 150q45-25 90 0']
+],say:['Yelesi için büyük, dalgalı bir daire çiz.','Ortaya yüzünü ve iki küçük kulağını ekle.','Ön patilerini yelenin altından çıkar.','Gözlerini, burnunu ve gülümseyen ağzını çiz.','Yele çevresine kısa tüy çizgileri ekle.']},
+elephant:{fills:{'0:0':'#91bfd0','1:0':'#91bfd0','1:1':'#91bfd0','1:2':'#b8dce2','1:3':'#b8dce2','2:0':'#91bfd0','2:1':'#91bfd0'},steps:[
+ ['M160 190Q160 95 300 95Q440 95 440 190V315Q430 380 300 390Q170 380 160 315Z'],
+ ['M175 190Q75 105 90 245Q100 315 190 300Z','M425 190Q525 105 510 245Q500 315 410 300Z','M190 200Q115 145 125 240Q135 275 190 270Z','M410 200Q485 145 475 240Q465 275 410 270Z'],
+ ['M285 210Q330 240 310 300Q285 350 320 365Q345 365 342 340','M205 330v55q0 15 20 15h28M395 330v55q0 15-20 15h-28'],
+ ['M225 185q14-17 28 0M347 185q14-17 28 0','M305 280q18 18 0 32'],
+ ['M190 365h45m130 0h45','M260 165q40-25 80 0']
+],say:['Filin büyük, yuvarlak baş ve gövdesini çiz.','İki yana açılan büyük kulaklarını ekle.','Kıvrılan hortumunu ve iki ön ayağını çiz.','Gözlerini ve hortum ucundaki küçük gülümsemeyi ekle.','Ayak tırnaklarına kısa çizgiler, kulak içine yumuşak bir iç çizgi koy.']},
+bird:{fills:{'0:0':'#72c4e6','0:1':'#72c4e6','1:0':'#f3aa52','1:1':'#4c9ec6','2:0':'#4c9ec6','3:0':'#fff'},steps:[
+ ['M150 245Q150 145 255 135Q365 115 405 210Q435 300 340 345Q230 390 170 320Q150 290 150 245Z','M335 170Q335 95 400 100Q455 105 445 175Q430 230 365 235Z'],
+ ['M440 145L525 175L440 200Z','M180 265Q95 285 135 350Q175 350 200 315Z'],
+ ['M190 245Q265 175 345 255Q290 325 190 285Z','M260 345v42m65-44v44m-85 4h38m35 0h38'],
+ ['M390 135q13-17 26 0q-13 17-26 0','M444 184q15 12 28 0'],
+ ['M218 260q55-42 105 0m-90 26q45-30 80 0','M252 175q22 18 38 42']
+],say:['Yatay bir gövde ve üstüne küçük bir kafa çiz.','Sivri gagasını ve arkaya uzanan kuyruğunu ekle.','Kanadını ve iki ince ayağını çiz.','Gözünü ve gagasının çizgisini yerleştir.','Kanadına birkaç kısa tüy çizgisi ekle.']},
+turtle:{fills:{'0:0':'#77bd73','1:0':'#dca75e','1:1':'#77bd73','1:2':'#77bd73','1:3':'#77bd73','1:4':'#77bd73','1:5':'#77bd73'},steps:[
+ ['M170 255Q170 185 300 175Q430 185 430 255Q430 325 300 335Q170 325 170 255Z'],
+ ['M170 245Q300 75 430 245Q425 330 300 345Q175 330 170 245Z','M420 235Q460 190 505 220Q545 250 510 290Q470 320 425 285Z','M205 305L165 365Q200 390 240 335Z','M395 305L435 365Q400 390 360 335Z','M235 290L205 350Q230 375 265 330Z','M365 290L395 350Q370 375 335 330Z'],
+ ['M235 170Q260 205 245 265','M365 170Q340 205 355 265','M245 150Q300 180 355 150','M225 270Q300 300 375 270'],
+ ['M485 235q12-16 24 0q-12 16-24 0','M480 270q18 12 32 0'],
+ ['M270 190Q300 175 330 190','M250 235q15 12 30 0m40 0q15 12 30 0']
+],say:['Kaplumbağanın gövdesi için yatay bir oval çiz.','Kabuğunu, başını ve dört kısa bacağını ekle.','Kabuğun üzerine birkaç geniş bölüm çiz.','Gözünü ve küçük gülümsemesini yerleştir.','Kabuk bölümlerini ve bacak çizgilerini tamamla.']},
+butterfly:{fills:{'0:0':'#b99ce8','0:1':'#b99ce8','1:0':'#d8c7f2','1:1':'#d8c7f2'},steps:[
+ ['M300 190Q205 45 125 105Q60 165 135 250Q195 305 285 255Z','M300 190Q395 45 475 105Q540 165 465 250Q405 305 315 255Z'],
+ ['M285 245Q180 235 160 330Q225 385 295 285Z','M315 245Q420 235 440 330Q375 385 305 285Z'],
+ ['M300 145Q280 90 245 75M300 145Q320 90 355 75','M300 145V330'],
+ ['M205 150Q235 120 260 175Q235 205 205 150Z','M395 150Q365 120 340 175Q365 205 395 150Z','M200 270Q230 250 255 280Q230 305 200 270Z','M400 270Q370 250 345 280Q370 305 400 270Z'],
+ ['M150 190Q190 220 240 220M450 190Q410 220 360 220M190 320Q230 335 260 300M410 320Q370 335 340 300']
+],say:['İki büyük üst kanadı, yaprak biçimiyle çiz.','Altına iki küçük kanat ekle.','Ortadaki gövdeyi ve iki kıvrımlı anteni çiz.','Kanatlara büyük, yuvarlak desenler koy.','Kanatların içine kısa süs çizgileri ekle.']},
+bear:{fills:{'0:0':'#b57e55','0:1':'#b57e55','1:0':'#b57e55','1:1':'#b57e55','2:0':'#e9c99e','3:1':'#34435c'},steps:[
+ ['M185 245Q175 155 235 130Q300 95 365 130Q425 155 415 245L400 350Q300 410 200 350Z','M190 155Q200 75 300 75Q400 75 410 155Q425 260 300 285Q175 260 190 155Z'],
+ ['M205 130Q165 45 230 65Q275 75 255 150Z','M395 130Q435 45 370 65Q325 75 345 150Z','M220 300Q170 320 185 380Q215 405 250 370M380 300Q430 320 415 380Q385 405 350 370'],
+ ['M250 195Q300 160 350 195Q375 240 350 275Q300 300 250 275Q225 240 250 195Z','M235 345v35m130-35v35'],
+ ['M240 165q15-17 30 0M330 165q15-17 30 0','M275 215Q300 195 325 215Q325 245 300 250Q275 245 275 215Z','M300 250q-20 20-36 7m36-7q20 20 36 7'],
+ ['M195 120Q215 90 240 115M360 115Q385 90 405 120','M235 365h28m102 0h28']
+],say:['Büyük, yuvarlak bir gövde ve kafa çiz.','İki yuvarlak kulağını ve kollarını ekle.','Yüzünün ortasına açık renkli bir burun alanı çiz.','Gözlerini, burnunu ve gülümsemesini yerleştir.','Kulak içlerine ve ayaklarına birkaç kısa çizgi ekle.']},
+fox:{fills:{'0:0':'#e98b4e','0:1':'#e98b4e','1:0':'#fff0d9','2:0':'#e98b4e','3:1':'#34435c','4:0':'#fff0d9'},steps:[
+ ['M170 255Q165 195 215 175Q300 130 385 175Q435 195 430 255Q410 340 300 365Q190 340 170 255Z','M175 170L140 65L255 120Q300 100 345 120L460 65L425 170Q440 250 300 280Q160 250 175 170Z'],
+ ['M145 65L255 120L205 185Z','M455 65L345 120L395 185Z','M205 270Q300 320 395 270Q370 365 300 370Q230 365 205 270Z'],
+ ['M385 285Q480 250 495 315Q510 385 425 380Q385 375 370 345'],
+ ['M235 180q15-17 30 0M335 180q15-17 30 0','M278 220L300 232L322 220Q318 245 300 248Q282 245 278 220Z','M300 248q-22 22-42 6m42-6q22 22 42 6'],
+ ['M405 325Q455 292 482 320Q465 350 420 350Q410 340 405 325Z','M150 105L205 185M450 105L395 185','M235 250l24 8m106-8l-24 8']
+],say:['Tilkinin tombul gövdesini ve sivri kulaklı başını çiz.','Kulak içlerini ve açık renkli yanak bölümünü ekle.','Arkaya büyük, kabarık kuyruğunu çiz.','Gözlerini, küçük burnunu ve gülümsemesini yerleştir.','Kuyruğunun ucunu açık bırak ve yanaklarına kısa tüy çizgileri ekle.']},
+giraffe:{fills:{'0:0':'#f0c65d','0:1':'#f0c65d','1:0':'#f0c65d','1:2':'#f0c65d','4:0':'#a96f43','4:1':'#a96f43','4:2':'#a96f43','4:3':'#a96f43','4:4':'#a96f43'},steps:[
+ ['M245 305L250 150Q252 105 300 105Q348 105 350 150L355 305Z','M160 320C160 280 195 255 250 260Q300 245 350 260C405 255 440 280 440 320C440 360 400 385 300 395C200 385 160 360 160 320Z'],
+ ['M252 105Q252 65 300 65Q348 65 348 105L340 150Q300 175 260 150Z','M260 70L245 35Q265 20 280 65M320 65Q335 20 355 35L340 70','M250 105Q215 75 205 105Q210 130 250 135M350 105Q385 75 395 105Q390 130 350 135'],
+ ['M195 360v45m55-25v25m100-25v25m55-45v45M195 405h25m30 0h25m75 0h25m30 0h25','M220 280Q165 270 160 315M380 280Q435 270 440 315'],
+ ['M270 105q12-16 24 0M315 105q12-16 24 0','M282 135q18 12 36 0'],
+ ['M270 205Q288 190 303 205Q300 224 278 226Q268 220 270 205Z','M330 220Q348 205 363 220Q360 239 338 242Q328 235 330 220Z','M245 270Q263 255 278 270Q276 290 254 292Q244 285 245 270Z','M320 295Q338 280 353 295Q350 315 328 317Q318 310 320 295Z','M270 350Q288 335 303 350Q300 370 278 372Q268 365 270 350Z']
+],say:['Uzun boynunu ve geniş gövdesini yumuşak çizgilerle çiz.','Başını, iki kısa boynuzunu ve kulaklarını ekle.','Dört uzun bacağını ve küçük kuyruk çizgisini tamamla.','Gözlerini ve küçük gülümsemesini çiz.','Boynuna ve gövdesine yuvarlak benekler ekle.']},
+horse:{fills:{'0:0':'#bd8056','1:0':'#bd8056','1:1':'#bd8056','1:2':'#bd8056','3:0':'#fff2dc','3:1':'#34435c','3:2':'#34435c'},steps:[
+ ['M125 245Q135 190 235 180Q330 175 370 225Q390 285 345 325Q250 355 155 320Q120 295 125 245Z'],
+ ['M300 235C320 185 325 145 350 120C365 105 395 110 400 125C390 165 410 205 435 220C420 245 395 265 370 270Q340 245 300 235Z','M350 120Q355 82 405 78Q455 80 475 115Q475 145 455 165Q435 180 400 170L385 150Q370 145 345 155Z','M385 92L385 52L420 84Z'],
+ ['M160 285v100m55-72v72m85-72v72m55-100v100','M140 235Q92 245 105 300'],
+ ['M410 112q12-15 24 0q-12 15-24 0','M418 118q5-7 10 0q-5 7-10 0','M455 128q8-8 14 0q-6 8-14 0','M445 155q15 8 27 0'],
+ ['M345 126Q325 155 320 190M360 130Q345 160 345 192M375 132Q365 160 370 185','M145 385h28m42 0h28m57 0h28m27 0h28']
+],say:['Yatay bir gövde çiz; bu atın gövdesi olacak.','Uzun boynunu ve başını gövdenin önüne ekle.','Dört uzun bacağını ve kuyruğunu çiz.','Gözünü, burun deliğini ve ağzını ekle.','Yelesini ve toynak çizgilerini tamamla.']},
+owl:{fills:{'0:0':'#96755e','1:0':'#96755e','1:1':'#96755e','2:0':'#96755e','2:1':'#96755e','3:0':'#f5dfb8','3:1':'#f5dfb8','3:2':'#e5a34b'},steps:[
+ ['M180 320Q145 245 165 165Q185 85 300 80Q415 85 435 165Q455 245 420 320Q385 385 300 390Q215 385 180 320Z'],
+ ['M190 145L165 65L250 115Z','M410 145L435 65L350 115Z'],
+ ['M185 220Q105 210 145 300Q165 335 220 315Q235 270 185 220Z','M415 220Q495 210 455 300Q435 335 380 315Q365 270 415 220Z'],
+ ['M205 200Q250 145 295 200Q300 265 245 270Q195 260 205 200Z','M305 200Q350 145 395 200Q405 260 355 270Q300 265 305 200Z','M285 265L300 245L315 265L300 285Z','M245 370v25m110-25v25'],
+ ['M220 310q25 20 50 0m60 0q25 20 50 0','M245 205q15-20 30 0q-15 20-30 0M325 205q15-20 30 0q-15 20-30 0','M230 340q30 18 60 0m20 0q30 18 60 0']
+],say:['Büyük, tombul bir gövde çiz.','Başının üstüne iki sivri tüy ekle.','Yanlara kanatlarını ve göğsüne açık renkli alanı çiz.','İri gözlerini, gagasını ve kısa ayaklarını ekle.','Göğsüne ve kanatlarına kısa tüy çizgileri koy.']},
+penguin:{fills:{'0:0':'#56677c','1:0':'#56677c','1:1':'#56677c','2:0':'#fff2d9','3:1':'#f2a34d'},steps:[
+ ['M300 65Q410 65 440 180L430 330Q410 395 300 405Q190 395 170 330L160 180Q190 65 300 65Z'],
+ ['M180 185Q105 195 130 300Q145 340 195 330L230 270Z','M420 185Q495 195 470 300Q455 340 405 330L370 270Z'],
+ ['M235 215Q300 180 365 215L380 340Q300 380 220 340Z'],
+ ['M240 160q13-17 26 0q-13 17-26 0M334 160q13-17 26 0q-13 17-26 0','M278 195L300 185L322 195L300 225Z','M265 265q35 25 70 0'],
+ ['M220 365Q180 390 185 410Q225 425 275 402L280 375M320 375l5 27Q375 425 415 410Q420 390 380 365','M190 260q-12 18-4 35m224-35q12 18 4 35']
+],say:['Dik duran büyük bir yumurta şekli çiz.','İki yana kısa kanatlarını ekle.','Göğsüne açık renkli oval bir alan çiz.','Gözlerini ve küçük üçgen gagasını yerleştir.','Ayaklarını ve kanat çizgilerini tamamla.']},
+whale:{fills:{'0:0':'#69b9d5','1:0':'#69b9d5','1:1':'#69b9d5','2:0':'#d8eff0','3:0':'#fff'},steps:[
+ ['M90 250Q110 160 210 130Q340 90 435 150Q480 180 485 245Q470 320 380 350Q240 390 130 330Q95 305 90 250Z'],
+ ['M445 205L530 140Q505 220 545 255Q510 280 480 265Z','M295 320Q325 370 380 320Q395 300 400 280'],
+ ['M180 290Q280 335 430 275Q390 340 285 350Q215 345 180 290Z','M300 130Q300 90 280 70M315 130Q345 95 340 68'],
+ ['M170 215q15-18 30 0q-15 18-30 0','M105 270Q150 300 205 280'],
+ ['M260 170q16 15 32 0m32-15q16 15 32 0m35 20q16 15 32 0','M285 215q16 15 32 0m42 12q16 15 32 0','M278 78q-20-18-5-34m75 34q22-18 6-34']
+],say:['Balina için iri, yatay bir gövde çiz.','Kuyruğunu ve alttaki yüzgecini ekle.','Açık renkli karın çizgisini ve su fışkırmasını çiz.','Gözünü ve gülümseyen ağzını yerleştir.','Gövdesine birkaç kısa çizgi ve su damlası ekle.']},
+octopus:{fills:{'0:0':'#e5848a','3:0':'#fff2dc'},steps:[
+ ['M180 245Q165 120 300 85Q435 120 420 245Q405 305 300 320Q195 305 180 245Z'],
+ ['M205 270Q155 300 150 355Q150 390 120 400','M245 295Q220 335 235 375Q250 405 220 420','M285 305Q270 350 285 390Q300 415 280 430','M315 305Q330 350 315 390Q300 415 320 430','M355 295Q380 335 365 375Q350 405 380 420','M395 270Q445 300 450 355Q450 390 480 400'],
+ ['M205 185Q150 225 165 270Q180 300 220 290M395 185Q450 225 435 270Q420 300 380 290'],
+ ['M230 205q15-18 30 0q-15 18-30 0M340 205q15-18 30 0q-15 18-30 0','M275 255q25 18 50 0'],
+ ['M165 345q10 12 20 0m45 30q10 12 20 0m45 10q10 12 20 0m45-10q10 12 20 0m45-30q10 12 20 0','M245 145q55-28 110 0']
+],say:['Yuvarlak bir baş çiz; altını hafifçe düzleştir.','Altından altı uzun, kıvrımlı kol çıkar.','Başın iki yanına iki kol daha ekle.','İki gözünü ve küçük gülümsemesini çiz.','Kollarına küçük vantuzlar ve başına kısa kıvrımlar ekle.']},
+frog:{fills:{'0:0':'#79bd72','1:0':'#79bd72','1:1':'#79bd72','2:0':'#79bd72','2:1':'#79bd72','3:0':'#fff1d4','3:1':'#fff1d4'},steps:[
+ ['M145 255Q145 170 220 155Q300 130 380 155Q455 170 455 255Q455 350 300 370Q145 350 145 255Z'],
+ ['M185 180Q165 95 230 100Q280 105 270 185Z','M330 185Q320 105 370 100Q435 95 415 180Z'],
+ ['M190 295Q120 300 115 355Q145 385 205 345M410 295Q480 300 485 355Q455 385 395 345','M245 310Q230 360 195 390Q240 415 285 375M355 310Q370 360 405 390Q360 415 315 375'],
+ ['M202 140Q225 115 250 140Q255 175 225 180Q200 175 202 140Z','M350 140Q375 115 398 140Q400 175 375 180Q348 175 350 140Z','M270 260Q300 280 330 260','M285 210q6-8 12 0m18 0q6-8 12 0'],
+ ['M235 230q12 10 24 0m82 0q12 10 24 0','M130 355q15 10 32 0m306 0q-15 10-32 0','M210 310l-20-10m200 10l20-10']
+],say:['Geniş, yuvarlak bir gövde çiz.','Başının üstüne iki iri göz çıkıntısı ekle.','Uzun arka bacaklarını ve öndeki küçük ayaklarını çiz.','Gözlerini, burun noktalarını ve gülümsemesini ekle.','Sırtına benekler ve ayaklarına parmak çizgileri koy.']},
+snail:{fills:{'0:0':'#88bd78','0:1':'#88bd78','1:0':'#dfa86a','3:0':'#fff'},steps:[
+ ['M105 330Q120 285 185 285H405Q420 245 455 245Q495 250 495 300V365H145Q105 360 105 330Z','M400 290Q400 245 445 235Q490 235 495 285V345H400Z'],
+ ['M175 290Q155 245 165 180Q175 80 275 75Q380 80 385 180Q390 245 360 290Z'],
+ ['M420 245Q420 195 405 165M465 245Q480 195 490 165'],
+ ['M392 160q13-18 26 0q-13 18-26 0M477 160q13-18 26 0q-13 18-26 0','M420 215Q450 235 478 215'],
+ ['M275 95Q360 105 355 175Q350 235 280 238Q225 235 245 175Q255 140 290 150Q320 160 303 190','M155 345q35 12 70 0m145 0q35 12 70 0']
+],say:['Salyangozun altına uzun ve yumuşak bir gövde çiz.','Sırtına büyük, yuvarlak bir kabuk ekle.','Başının üstüne iki ince göz sapı çiz.','Gözlerini ve küçük gülümsemesini yerleştir.','Kabuğun içine kıvrımlı bir spiral çiz.']},
+monkey:{fills:{'0:0':'#996749','0:1':'#996749','3:0':'#e8c392'},steps:[
+ ['M205 245Q180 165 225 115Q260 75 300 85Q340 75 375 115Q420 165 395 245L380 345Q300 390 220 345Z','M205 170Q210 90 300 90Q390 90 395 170Q410 275 300 290Q190 275 205 170Z'],
+ ['M210 165Q135 145 150 220Q165 255 210 235M390 165Q465 145 450 220Q435 255 390 235','M235 315L205 385Q200 410 240 410L275 350M365 315L395 385Q400 410 360 410L325 350'],
+ ['M220 275Q150 285 160 345Q170 385 225 360M380 275Q450 285 440 345Q430 385 375 360','M410 305Q500 295 485 235Q475 200 450 220'],
+ ['M225 165Q300 125 375 165Q400 220 375 270Q300 305 225 270Q200 220 225 165Z','M245 205q14-18 28 0M327 205q14-18 28 0','M275 235Q300 215 325 235Q322 260 300 265Q278 260 275 235Z','M280 270q20 18 40 0'],
+ ['M160 200q16 15 34 0m212 0q18 15 34 0','M210 350q18 14 36 0m108 0q18 14 36 0','M260 150q40-18 80 0']
+],say:['Büyük bir yuvarlak kafa ve gövde çiz.','Kulaklarını, kollarını ve arka bacaklarını ekle.','Kıvrılan kuyruğunu yan taraftan çıkar.','Açık renkli yüz alanını, gözlerini ve burnunu çiz.','Ağız çizgisini, kulak içlerini ve kısa tüy çizgilerini ekle.']}
+};
+const refinedColorNotes={
+ cat:'Tüylerini turuncu, kulak içlerini pembe boya.',dog:'Tüylerini sıcak kahverengi, ağız çevresini krem boya.',fish:'Gövdesini mavi, yüzgeçlerini turuncu boya.',rabbit:'Tüylerini krem, kulak içlerini pembe boya.',lion:'Yelesini altın sarısına, yüzünü açık krem rengine boya.',elephant:'Gövdesini gri-mavi, kulak içlerini biraz daha açık boya.',bird:'Gövdesini mavi, gagasını ve ayaklarını turuncu boya.',turtle:'Kabuğunu altın kahverengi, başını ve ayaklarını yeşil boya.',butterfly:'Kanatlarını iki sevdiğin canlı renkle boya.',bear:'Tüylerini kahverengiye, burun çevresini krem rengine boya.',fox:'Tüylerini turuncuya, yanaklarını ve kuyruk ucunu krem rengine boya.',giraffe:'Gövdesini sarıya, beneklerini kahverengiye boya.',horse:'Atını kahverengiye; yelesini ve toynaklarını koyu renge boya.',owl:'Tüylerini kahverengiye, göz çevresini açık renge boya.',penguin:'Sırtını koyu, karnını beyaz; gagasını ve ayaklarını turuncu boya.',whale:'Balina gövdesini mavi, karnını açık mavi boya.',octopus:'Ahtapotunu sevdiğin canlı bir renge boya.',frog:'Kurbağanı yeşile, karnını açık sarıya boya.',snail:'Kabuğunu altın kahverengi, gövdesini yeşil boya.',monkey:'Tüylerini kahverengiye, yüzünü ve karnını açık renge boya.'
+};
+for(const [key,picture] of Object.entries(refinedArt)){
+ art[key].steps=picture.steps;partFills[key]=picture.fills;proText[key]=[...picture.say,'Çizimin altına yumuşak bir gölge ekle.',refinedColorNotes[key]];
+ art[key].shape=picture.steps.flatMap((paths,si)=>paths.map((d,pi)=>'<path d="'+d+'" fill="'+(picture.fills[si+':'+pi]||'none')+'" stroke="#34435c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>')).join('');
+ shades[key]=['M165 325Q300 370 435 325Q405 390 300 392Q195 390 165 325Z'];
+ lighting[key]={shadow:['M165 315Q300 360 435 315Q405 380 300 385Q195 380 165 315Z'],highlight:['M205 135Q260 95 320 115Q270 130 235 165Z'],bounce:['M215 320Q300 350 385 320']};
+}
+function addOutline(target,key){const g=make('g',{'aria-hidden':'true'});g.innerHTML=art[key].shape;Array.from(g.children).forEach(el=>el.setAttribute('fill','none'));target.appendChild(g)}
 function show(s){[home,lesson,finish].forEach(x=>x.classList.remove('active'));s.classList.add('active');document.body.classList.toggle('lesson-open',s===lesson)}
 function make(tag,attrs){const e=document.createElementNS(NS,tag);Object.entries(attrs||{}).forEach(([k,v])=>e.setAttribute(k,v));return e}
 function addShape(target,key){const g=make('g',{});g.innerHTML=art[key].shape;target.appendChild(g)}
@@ -317,14 +525,9 @@ function appendShade(target,key,defs){
  light.appendChild(make('stop',{offset:'45%','stop-color':'#7d8798','stop-opacity':'.12'}));
  light.appendChild(make('stop',{offset:'100%','stop-color':'#35445e','stop-opacity':'.48'}));
  defs.appendChild(light);
- const hatch=make('pattern',{id:clipId+'-hatch',width:'13',height:'13',patternUnits:'userSpaceOnUse',patternTransform:'rotate(28)'});
- hatch.appendChild(make('path',{d:'M0 0V13',stroke:'#34435c','stroke-width':'2','stroke-opacity':'.20'}));
- defs.appendChild(hatch);
  const shade=make('g',{'clip-path':'url(#'+clipId+')'});
  shades[key].forEach(d=>{
-  shade.appendChild(make('path',{d,fill:'url(#'+clipId+'-tone)',stroke:'#34435c','stroke-width':'2','stroke-opacity':'.14'}));
-  shade.appendChild(make('path',{d,fill:'url(#'+clipId+'-hatch)',opacity:'.72'}));
-  shade.appendChild(make('path',{d,fill:'none',stroke:'#34435c','stroke-width':'5','stroke-opacity':'.10',transform:'translate(0 5)'}));
+  shade.appendChild(make('path',{d,fill:'url(#'+clipId+'-tone)',stroke:'none'}));
  });
  target.appendChild(shade);
 }
@@ -340,7 +543,7 @@ function finalArt(target,key){
 function stages(key){return [...art[key].steps.map(paths=>({kind:'line',paths})),{kind:'shadow'},{kind:'color'}]}
 function validateLessonData(){
  const keys=Object.keys(art);
- if(keys.length!==12)throw new Error('Lesson invariant failed: expected 12 animals');
+ if(keys.length!==20)throw new Error('Lesson invariant failed: expected 20 animals');
  for(const key of keys)if(!lighting[key]?.shadow?.length||!lighting[key]?.highlight?.length||!lighting[key]?.bounce?.length)throw new Error('Lighting invariant failed: '+key);
  for(const key of keys){
   if(!Array.isArray(art[key].steps)||art[key].steps.length!==5)throw new Error('Lesson invariant failed: '+key+' must have 5 drawing stages');
@@ -377,10 +580,11 @@ installButton.onclick=async()=>{
  else showInstallHelp();
 };
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
- window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(registration=>registration.update()).catch(()=>{}));
 }
 
-function progress(){const n=stages(animal).length;document.getElementById('dots').innerHTML=Array.from({length:n},(_,i)=>'<i class="'+(i<step?'done':i===step?'on':'')+'"></i>').join('')}
+const stepTitles=['Ana şekil','Baş ve parçalar','Uzuvlar','Yüz ayrıntıları','Desenler','Gölge','Renk'];
+function progress(){const n=stages(animal).length;document.getElementById('dots').innerHTML=Array.from({length:n},(_,i)=>'<i class="'+(i<step?'done':i===step?'on':'')+'"></i>').join('');document.getElementById('lessonAnimal').textContent=names[animal];document.getElementById('stepName').textContent=(step+1)+' / '+n+' · '+stepTitles[step];document.getElementById('lessonTip').textContent=instruction()}
 function draw(){
  const all=stages(animal),current=all[step];
  svg.innerHTML='';
@@ -415,8 +619,35 @@ function instruction(){return proText[animal][step]||'Bu çizimi dikkatlice tama
 function sayStep(){speak(instruction())}
 function selectAnimal(key){animal=key;step=0;previewVisible=false;finalArt(preview,animal);show(lesson);draw();sayStep()}
 function cycleVoice(){loadVoices();if(voices.length>1){voiceIndex=(voiceIndex+1)%voices.length;speak('Merhaba! Ben senin çizim arkadaşınım. Haydi başlayalım.')}else if(voices.length===1)speak('Bu cihazda yalnızca bir Türkçe ses var. Başka bir ses için cihazına yeni bir Türkçe konuşma sesi ekleyebilirsin.');else speak('Bu cihazda Türkçe konuşma sesi bulunamadı. Cihaz ayarlarından Türkçe ses ekleyebilirsin.')}
-const grid=document.getElementById('animals');
-Object.entries(art).forEach(([key,a])=>{const b=document.createElement('button');b.className='animal';b.setAttribute('aria-label',names[key]+' çizimini seç');const v=make('svg',{viewBox:'0 0 600 450','aria-hidden':'true'});addShape(v,key);b.appendChild(v);b.onclick=()=>selectAnimal(key);grid.appendChild(b)});
+const grid=document.getElementById('animals'),searchInput=document.getElementById('animalSearch'),emptyState=document.getElementById('emptyState');
+let activeFilter='all';
+function renderAnimals(){
+ const query=searchInput.value.trim().toLocaleLowerCase('tr-TR');
+ const entries=Object.entries(art).filter(([key])=>(activeFilter==='all'||habitats[key]===activeFilter)&&(!query||names[key].toLocaleLowerCase('tr-TR').includes(query)));
+ document.getElementById('count-all').textContent=Object.keys(art).length;
+ for(const category of ['pet','land','winged','water'])document.getElementById('count-'+category).textContent=Object.values(habitats).filter(value=>value===category).length;
+ grid.innerHTML='';
+ for(const [key,a] of entries){
+  const b=document.createElement('button');b.className='animal';b.setAttribute('aria-label',names[key]+' çizimini aç · '+habitatNames[habitats[key]]);
+  const v=make('svg',{viewBox:'0 0 600 450','aria-hidden':'true'});addShape(v,key);b.appendChild(v);
+  const copy=document.createElement('span');copy.className='animal-copy';
+  const name=document.createElement('span');name.className='animal-name';name.textContent=names[key];
+  const group=document.createElement('span');group.className='animal-group';group.textContent=habitatNames[habitats[key]];
+  copy.append(name,group);b.appendChild(copy);
+  const arrow=document.createElement('span');arrow.className='animal-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';b.appendChild(arrow);
+  b.onclick=()=>selectAnimal(key);grid.appendChild(b);
+ }
+ emptyState.classList.toggle('show',entries.length===0);
+ document.getElementById('resultCount').textContent=entries.length+' hayvan çizimi';
+}
+document.getElementById('filters').addEventListener('click',event=>{
+ const button=event.target.closest('[data-filter]');if(!button)return;
+ activeFilter=button.dataset.filter;
+ document.querySelectorAll('#filters [data-filter]').forEach(item=>item.setAttribute('aria-pressed',item===button?'true':'false'));
+ renderAnimals();
+});
+searchInput.addEventListener('input',renderAnimals);
+renderAnimals();
 document.getElementById('back').onclick=()=>{window.speechSynthesis?.cancel();show(home)};
 document.getElementById('voice').onclick=cycleVoice;
 document.getElementById('replay').onclick=sayStep;
